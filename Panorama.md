@@ -16,6 +16,31 @@ See supported properties [here](https://developer.valvesoftware.com/wiki/CSGO_Pa
 ## JS
 Panorama uses a custom version of JS with a mix of regular, custom features and jQuery like syntax.
 
+### Importing JS files in XML
+Panorama allow you to import JS file directly from XML using the `<scripts><scripts/>` `<include>` balises
+
+e.g.
+```js
+<scripts>
+    <include src="file://{resources}/scripts/file.js" />
+</scripts>
+```
+
+### Writting JS in XML
+You can also writte JS directly inside XML using the `<script></script>` balise
+
+e.g.
+```js
+<script>
+    $.Msg('Hello, world!');
+</script>
+```
+
+Note that both import and inline scripts have to be placed _before_ any Panel
+
+# Panels
+Panels are the building blocks of any Panorama UI. (In web terms, a Panel is basically an HTML element.) Everything you see in a Panorama UI - labels, images, buttons - is a Panel.
+
 # Finding element
 
 You can get element like web querySelector using jQuery like syntax `$( '#elementId' )`
