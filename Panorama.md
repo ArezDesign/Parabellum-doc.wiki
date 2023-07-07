@@ -5,17 +5,28 @@ CS:GO panorama is made of the following languages:
 - CSS
 - JS
 
+## XML
+Panorama uses regular [XML](https://www.w3resource.com/xml/xml.php)
+
+## CSS
+Panorama uses regular CSS with few differences
+
+See supported properties [here](https://developer.valvesoftware.com/wiki/CSGO_Panorama_CSS_Properties)
+
+## JS
+Panorama uses a custom version of JS with a mix of regular, custom features and jQuery like syntax.
+
 # Finding element
 
-You can get element like web querySelector using jQuery like syntax ``$( '#elementId' )``
+You can get element like web querySelector using jQuery like syntax `$( '#elementId' )`
 
 Note that you can only find an element with this way using it's id.
 
 # Creating element dynamically
 
-Panorama API allow you to create elements dynamically from JS with the core API ``CreatePanel`` method.
+Panorama API allow you to create elements dynamically from JS with the core API `CreatePanel` method.
 
-Usage: ``CreatePanel(element: String, parent: Element, ''?to define, parameters: Object )``
+Usage: `CreatePanel(element: String, parent: Element, ''?to define, parameters: Object )`
 
 e.g. 
 ```js
@@ -54,4 +65,26 @@ Usage: `Msg(args: String, var...)` with many args as needed
 e.g.
 ```js
 $.Msg('Player xuid: ', localPlayerId)
+```
+
+# Events
+Panorama provides some defaults events that you can listen or emit but you can also create your own.
+
+Dump the list with `dump_panorama_events` command or see the list [here](https://developer.valvesoftware.com/wiki/CSGO_Panorama_Events)
+
+## Listening to event
+You can listen event using the `RegisterEventHandler` method
+
+Usage `RegisterEventHandler(event: String, Unkown to define, function)`
+
+Note that there is also `RegisterForUnhandledEven` method which works same but only register a handler for an event that is not otherwise handled.
+
+## Emit event
+You can emit event using the `DispatchEvent` method
+
+Usage `DispatchEvent(event: String, args...)`
+
+e.g. 
+```js
+$.DispatchEvent( 'PlaySoundEffect', 'UIPanorama.sidemenu_select', 'MOUSE' );
 ```
