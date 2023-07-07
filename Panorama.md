@@ -127,3 +127,51 @@ Note that there is also `DispatchEventAsync` method which wortks same? but dispa
 You can create custom event using the `DefineEvent` method
 
 WIP
+
+# Hidding / removing element
+
+You can remove element removing it from XLM.
+
+However with some specials elements used by the game to dispay datas, game will crashes if they are missing
+
+[error img]
+
+As a workaround you can use 2 ways for hide it:
+- Using element `visible` property
+- Using CSS `visibility` property
+
+## `visible`
+This property define if an element is visible or not
+
+Usage: `element.visibility: Bool = true | false`
+
+## `visibilty`
+This css property define visibility of an element
+
+Usage: `visibility: visible | collapse`
+
+`visible` Element is visible and included in panel layout
+`collapse` Element is not visible and not included in panel layout
+
+# Polling
+It can happend that you want fetch some datas for panorama but theses are not ready.
+
+As a solution you can use polling with recursive function and `Schedule` method
+
+The `Schedule` method call a function atfer a given delay in seconds?
+
+Usage: `$.Schedule(dealay: float | int, function)`
+
+Here is an example of how to wait for data
+
+```js
+var localPlayerId;
+
+function getLocalPlayerId() {
+  localPlayerId = GameStateAPI.GetLocalPlayerXuid();
+
+  if( localPlayerId == '' || localPlayerId == null) {
+    $.Schedule(1, getLocalPlayerId);
+  }
+}
+```
