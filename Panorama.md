@@ -77,9 +77,16 @@ You can listen event using the `RegisterEventHandler` method
 
 Usage `RegisterEventHandler(event: String, Unkown to define, function)`
 
+e.g.
+```js
+$.RegisterEventHandler( 'ReadyForDisplay', m_SettingsSearchTextEntry, _OnReadyForDisplay );
+```
+
 Note that there is also `RegisterForUnhandledEven` method which works same but only register a handler for an event that is not otherwise handled.
 
-## Emit event
+
+
+## Emitting event
 You can emit event using the `DispatchEvent` method
 
 Usage `DispatchEvent(event: String, args...)`
@@ -88,3 +95,10 @@ e.g.
 ```js
 $.DispatchEvent( 'PlaySoundEffect', 'UIPanorama.sidemenu_select', 'MOUSE' );
 ```
+
+Note that there is also `DispatchEventAsync` method which wortks same? but dispatch an event to occur later
+
+## Creating custom event
+You can create custom event using the `DefineEvent` method
+
+WIP
