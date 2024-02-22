@@ -63,7 +63,7 @@ Function | Signature | Description
 `GetRootMoveParent` | `handle GetRootMoveParent()` | If in hierarchy, walks up the hierarchy to find the root parent.
 `GetScriptId` | `string GetScriptId()` | Returns the thinkfunction keyvalue of the entity.
 `GetScriptScope` | `handle GetScriptScope()` | Retrieve the table storing the Entity Script data associated with this entity.
-`GetSoundDuration` | `float GetSoundDuration(string soundname, string actormodel)` | Returns float duration of the sound[^1].
+`GetSoundDuration` | `float GetSoundDuration(string soundname, string actormodel)` | Returns float duration of the sound. {{todo|Does this work correctly only with .wav files?}}
 `GetTeam` | `int GetTeam()` | Get the team this entity is on.
 `GetUpVector` | `Vector GetUpVector()` | Get the up vector of the entity in world space.
 `GetVelocity` | `Vector GetVelocity()` | Get the velocity of the entity.
@@ -644,6 +644,3 @@ Function | Signature | Description
 
 [wiki:Cross product]: http://en.wikipedia.org/wiki/Cross_product
 [wiki:Dot product]: http://en.wikipedia.org/wiki/Dot_product
-
-[^1]: Does this work correctly only with .wav files?
-
