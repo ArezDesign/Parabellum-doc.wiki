@@ -8,7 +8,6 @@ Entities | [CEntities](#CEntities) | Provides access to spawned entities in the 
 
 ## Constants
 
-### Constants
 Instance |Type |Value
 -- | -- | --
 `_charsize_` | integer | 1
@@ -451,7 +450,7 @@ Function | Signature | Description
 
 
 ### regexp
-The built-in [http://squirrel-lang.org/doc/sqstdlib2.html#d0e2580 Squirrel class] for regular expressions.
+The built-in [Squirrel class](http://squirrel-lang.org/doc/sqstdlib2.pdf#Regexp%20class) for regular expressions.
 
 #### Methods
 Function | Signature | Description
@@ -477,8 +476,8 @@ Has overloaded operations for the following:
 Function | Signature | Description
 -- | -- | --
 `constructor` | `Vector(float x = 0, float y = 0, float z = 0)` | Creates a new vector with the specified Cartesian coordiantes.
-`Cross` | `float Cross(Vector factor)` | The [[wiki:Cross product|vector product]] of two vectors. Returns a vector orthogonal to the input vectors.
-`Dot` | `float Dot(Vector factor)` | The [[wiki:Dot product|scalar product]] of two vectors. 
+`Cross` | `float Cross(Vector factor)` | The [vector product][wiki:Cross product] of two vectors. Returns a vector orthogonal to the input vectors.
+`Dot` | `float Dot(Vector factor)` | The [scalar product][wiki:Dot product] of two vectors. 
 `Length` | `float Length()` | Length of the vector.
 `LengthSqr` | `float LengthSqr()` | Length of the vector squared. Cheaper than the above method.
 `Length2D` | `float Length2D()` | Returns the length of the vector on the x-y plane.
@@ -642,6 +641,9 @@ Function | Signature | Description
 [vdc:Game_type]: https://developer.valvesoftware.com/wiki/Game_type "VDC: Game type"
 [vdc:Whitelistcmd]: https://developer.valvesoftware.com/wiki/Whitelistcmd "VDC: Whitelistcmd"
 [vdc:List of CS:GO Particles]: https://developer.valvesoftware.com/wiki/List_of_CS:GO_Particles "VDC: List of CS:GO Particles"
+
+[wiki:Cross product]: http://en.wikipedia.org/wiki/Cross_product
+[wiki:Dot product]: http://en.wikipedia.org/wiki/Dot_product
 
 [^1]: Does this work correctly only with .wav files?
 
