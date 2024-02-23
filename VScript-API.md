@@ -15,7 +15,7 @@ Name | Description
 SessionVars | Allows to store session-specific variables and settings, persisting throughout level changes until the process is terminated.<br><br>Supports primitive basic types (int, float, string, null, bool, table), [Vector](#Vector), [Vector2D](#Vector2D), [Vector4D](#Vector4D), [Quaternion](#Quaternion), [VMatrix](#VMatrix).
 
 ## Constants
-See [VScript-API-Constants].
+See [VScript API Constants](VScript-API-Constants).
 
 ## Classes
 
