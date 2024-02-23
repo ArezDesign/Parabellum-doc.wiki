@@ -5,6 +5,10 @@ This list contains the engine-related Squirrel classes, functions and variables 
 Name | Description
 -- | --
 [Entities](#CEntities) | Provides access to spawned entities in the server.
+
+#### Added with Parabellum
+Name | Description
+-- | --
 [Convars](#Convars) | Provides an interface for getting and setting convars on the server.
 [GameEvents](#CGameEvents) | Operate subscriptions to game events.
 [NetProps](#CNetPropManager) | (Legacy) Used to get/set entity network fields.
@@ -125,6 +129,10 @@ Signature | Description
 `void SetVelocity(Vector velocity)` | Set local velocity.
 `void StopSound(string soundname)` | Stops a sound on this entity.
 `bool ValidateScriptScope()` | Ensure that an entity's script scope has been created.
+
+#### Added with Parabellum
+Signature | Description
+-- | --
 `void ApplyAbsVelocityImpulse(Vector impulse)` | Apply a Velocity Impulse as a world space impulse vector.
 `void ApplyLocalAngularVelocityImpulse(Vector impulse)` | Apply an Angular Velocity Impulse in entity local space. The direction of the input vector is the rotation axis, and the length is the magnitude of the impulse.
 `bool HasDataProp(string name)` | WIP
@@ -505,17 +513,17 @@ lateBinder.Begin( this );
 
 Test1 <-
 {   
-	Foo=1
+	Foo = 1
 }   
 
 Test2 <-
 {   
 	FooFoo = "I'm foo foo"
-	BarBar="@Test1.Foo"
-	SubTable = { boo=[bah, "@Test2.FooFoo", "@Test1.Foo"], booboo2={one=bah, two="@Test2.FooFoo", three="@Test1.Foo"} }
-	booboo=[bah, "@Test2.FooFoo", "@Test1.Foo"]
-	booboo2={one=bah, two="@Test2.FooFoo", three="@Test1.Foo"}
-	bah=wha
+	BarBar = "@Test1.Foo"
+	SubTable = { boo = [ bah, "@Test2.FooFoo", "@Test1.Foo" ], booboo2 = { one = bah, two = "@Test2.FooFoo", three = "@Test1.Foo" } }
+	booboo = [ bah, "@Test2.FooFoo", "@Test1.Foo" ]
+	booboo2 = { one = bah, two = "@Test2.FooFoo", three = "@Test1.Foo" }
+	bah = wha
 }
 
 lateBinder.End();
@@ -527,14 +535,23 @@ When End() is called, all of the unresolved symbols in the tables and arrays wil
 #### Methods
 Signature | Description
 -- | --
-`Begin` | - | `End`
-`EstablishDelegation` | - | `HookRootMetamethod`
-`Log` | - | `m_bindNamesStack`
-`m_fixupSet` | - | `m_log`
-`m_logIndent` | - | `m_targetTable`
-`RemoveDelegation` | - | `Resolve`
-`UnhookRootMetamethod` | - | 
+`void Begin( table target, bool log = false )` | 
+`void End()` | 
+`void HookRootMetamethod( string name, any value )` | 
+`void UnhookRootMetamethod( string name )` | 
+`void EstablishDelegation( table parentTable, table childTable )` | 
+`void RemoveDelegation( table childTable )` | 
+`bool Resolve( table lookupTable, table\|array subTableOrArray, bool throwException = false )` | 
+`void Log( string string )` | 
 
+#### Members
+Name | Description
+-- | --
+`table m_targetTable` | 
+`array m_fixupSet` | 
+`array m_bindNamesStack` | 
+`bool m_log` | 
+`int m_logIndent` | 
 
 ### regexp
 The built-in [Squirrel class](http://squirrel-lang.org/doc/sqstdlib2.pdf#Regexp%20class) for regular expressions.
@@ -542,11 +559,11 @@ The built-in [Squirrel class](http://squirrel-lang.org/doc/sqstdlib2.pdf#Regexp%
 #### Methods
 Signature | Description
 -- | --
-`regexp()` | 
+`constructor()` | 
 `[table] capture(str, [start])` | Returns an array of tables containing two indexes("begin" and "end")of the first match of the regular expression in the string str. An array entry is created for each captured sub expressions. If no match occurs returns null. The search starts from the index start of the string, if start is omitted the search starts from the beginning of the string. 
 `bool match(str)` | Returns a true if the regular expression matches the string str, otherwise returns false. 
 `table search(str, [start])` | Returns a table containing two indexes("begin" and "end") of the first match of the regular expression in the string str, otherwise if no match occurs returns null. The search starts from the index start of the string, if start is omitted the search starts from the beginning of the string. 
-`subexpcount` |  | 
+`subexpcount` | 
 
 
 ### Vector
@@ -604,8 +621,7 @@ Signature | Description
 `void ScriptPrintMessageCenterAllWithParams(string message, string param1, string param2, string param3)` | Prints an alert message in the center print method to all players. Needs to pass token/message.
 `void ScriptPrintMessageCenterTeam(int, string)` | Prints an alert message in the center of the screen to the specified [team](#Team Index).
 `void ScriptPrintMessageChatAll(string message)` | Prints a message in chat to all players.
-`void ScriptPrintMessageChatTeam(int team, string message)` | Prints a message in chat to the specified team.
-{{Warning|Game crashes for other team numbers than the above!}}
+`void ScriptPrintMessageChatTeam(int team, string message)` | Prints a message in chat to the specified team. {{Warning|Game crashes for other team numbers than the above!}}
 `void ShowMessage(string)` | Print a hud message on all clients. {{Note|Uses localized strings as found in `/scripts/titles.txt`}}
 `void __DumpScope(int indentation, table scope)` | Dumps the contents of scope.
 
@@ -750,6 +766,10 @@ Signature | Description
 `string UniqueString(string suffix = "")` | Generate a string guaranteed to be unique across the life of the script VM, with an optional root string. Useful for adding data to tables when not sure what keys are already in use in that table. Equivalent to `DoUniqueString(suffix)`.
 `string DoUniqueString(string suffix)` | Generate a string guaranteed to be unique across the life of the script VM, with an optional root string. Useful for adding data to tables when not sure what keys are already in use in that table.
 `void __ReplaceClosures(function script, table scope)` | Internal function called in `script_reload_` server commands.
+
+#### Added with Parabellum
+Signature | Description
+-- | --
 `handle GameRules()` | Retrieve gamerules proxy entity
 `handle PlayerResource()` | Retrieve player resource entity
 `handle Ent()` | Retrieve entity from index
