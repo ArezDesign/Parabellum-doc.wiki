@@ -540,8 +540,8 @@ Function | Signature | Description
 
 Function | Signature | Description
 -- | -- | --
-`ScriptCoopCollectBonusCoin` | `void ScriptCoopCollectBonusCoin()` | Marks one of the [[Item coop coin|bonus coins]] as collected.
-`ScriptCoopGiveC4sToCTs` | `void ScriptCoopGiveC4sToCTs(int)` | Will give the number of specified [[weapon_c4|C4]]s to all alive CT players.
+`ScriptCoopCollectBonusCoin` | `void ScriptCoopCollectBonusCoin()` | Marks one of the [bonus coins][vdc:Item coop coin] as collected.
+`ScriptCoopGiveC4sToCTs` | `void ScriptCoopGiveC4sToCTs(int)` | Will give the number of specified [C4][vdc:Weapon_c4]s to all alive CT players.
 `ScriptCoopMissionGetMissionNumber` | `int ScriptCoopMissionGetMissionNumber()` | Gets the mission number for the current map - maps can have multiple missions on them.
 `ScriptCoopMissionRespawnDeadPlayers` | `void ScriptCoopMissionRespawnDeadPlayers()` | Respawns players only.
 `ScriptCoopMissionSetDeadPlayerRespawnEnabled` | `void ScriptCoopMissionSetDeadPlayerRespawnEnabled(bool)` | Controls whether player respawns can happen.
@@ -641,6 +641,8 @@ Function | Signature | Description
 [vdc:Game_type]: https://developer.valvesoftware.com/wiki/Game_type "VDC: Game type"
 [vdc:Whitelistcmd]: https://developer.valvesoftware.com/wiki/Whitelistcmd "VDC: Whitelistcmd"
 [vdc:List of CS:GO Particles]: https://developer.valvesoftware.com/wiki/List_of_CS:GO_Particles "VDC: List of CS:GO Particles"
+[vdc:Item coop coin]: https://developer.valvesoftware.com/wiki/Item_coop_coin "VDC: Item coop coin"
+[vdc:Weapon_c4]: https://developer.valvesoftware.com/wiki/Weapon_c4 "VDC: Weapon_c4"
 
 [wiki:Cross product]: http://en.wikipedia.org/wiki/Cross_product
 [wiki:Dot product]: http://en.wikipedia.org/wiki/Dot_product
