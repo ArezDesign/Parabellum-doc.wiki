@@ -2,25 +2,45 @@ This list contains the engine-related Squirrel classes, functions and variables 
 
 ## Variables
 
-Instance | Type | Description
--- | -- | --
-Entities | [CEntities](#CEntities) | Provides access to spawned entities in the server.
-
-## Constants
-
-Instance |Type |Value
--- | -- | --
-`_charsize_` | integer | 1
-`_floatsize_` | integer | 4
-`_intsize_` | integer | 4
-`_version_` | string | "Squirrel 2.2.3 stable"
-`RAND_MAX` | integer | 32767
-`PI` | float | 3.14159
+Name | Description
+-- | --
+[Entities](#CEntities) | Provides access to spawned entities in the server.
+[Convars](#Convars) | Provides an interface for getting and setting convars on the server.
+[GameEvents](#CGameEvents) | Operate subscriptions to game events.
+SessionVars | Allows to store session-specific variables and settings, persisting throughout level changes until the process is terminated.<br><br>Supports primitive basic types (int, float, string, null, bool, table), [Vector](#Vector), [Vector2D](#Vector2D), [Vector4D](#Vector4D), [Quaternion](#Quaternion), [VMatrix](#VMatrix).
 
 These are simply global variables, namely table slots in the root table. They can be changed at will, for example `::PI = 3`.
 
-### Team Index
+### Math
+Name | Value
+-- | --
+`PI` | 3.14159
+`PI2` | 6.2831855
+`E` | 2.71828
+`LN10` | 2.30259
+`LN2` | 0.693147
+`LOG10E` | 0.434294
+`LOG2E` | 1.4427
+`SQRT1_2` | 0.707107
+`SQRT2` | 1.41421
+`FLT_EPSILON` | 1.19209e-07
+`DEG2RAD` | 57.2958
+`RAD2DEG` | 0.0174533
+`MIN_COORD_FLOAT` | -16384
+`MAX_COORD_FLOAT` | 16384
+`MAX_TRACE_LENGTH` | 56755.8
 
+### Limits
+Name | Value
+-- | --
+`RAND_MAX` | 32767
+`FLT_MIN` | 1.17549e-38
+`FLT_MAX` | 3.40282e+38
+`FLT_LOWEST` | -3.40282e+38
+`INT_MIN` | -2147483648
+`INT_MAX` | 2147483647
+
+### Team Types
 Name | Value
 -- | --
 `TEAM_INVALID` | -1
@@ -28,6 +48,14 @@ Name | Value
 `TEAM_SPECTATOR` | 1
 `TEAM_TERRORIST` | 2
 `TEAM_CT` | 3
+
+### Internal
+Name |Value
+-- | --
+`_charsize_` | 1
+`_floatsize_` | 4
+`_intsize_` | 4
+`_version_` | "Squirrel 2.2.3 stable"
 
 ## Classes
 
@@ -38,73 +66,84 @@ All script handles in-game are accessible from [Entities](#CEntities). Entity sc
 
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`__KeyValueFromInt` | `bool __KeyValueFromInt(string key, int value)` | Sets entity [keyvalue][vdc:Keyvalue] from an integer.
-`__KeyValueFromFloat` | `bool __KeyValueFromFloat(string key, float value)` | Sets entity keyvalue from a float.
-`__KeyValueFromString` | `bool __KeyValueFromString(string key, string value)` | Sets entity keyvalue from a string.
-`__KeyValueFromVector` | `bool __KeyValueFromVector(string key, Vector value)` | Sets entity keyvalue from a [Vector](#Vector).
-`ConnectOutput` | `void ConnectOutput(string output, string function)` | Adds an [I/O][vdc:I/O] connection that will call the named function when the specified output fires. 
-`DisconnectOutput` | `void DisconnectOutput(string output, string function)` | Removes a connected script function from an I/O event.
-`Destroy` | `void Destroy()` | Kills the entity.
-`EmitSound` | `void EmitSound(string soundname)` | Plays a sound from this entity.
-`entindex` | `int entindex()` | Returns the entity index.
-`EyePosition` | `Vector EyePosition()` | Get vector to the eye position - absolute coordinates.
-`FirstMoveChild` | `handle FirstMoveChild()` | If in hierarchy, get the first move child.
-`GetAngles` | `Vector GetAngles()` | Get the entity local angles ([angles|pitch, yaw, roll][vdc:Angles]) as a Vector object.
-`GetAngularVelocity` | `Vector GetAngularVelocity()` | Get the local angular velocity - returns a Vector of pitch, yaw, roll.
-`GetBoundingMaxs` | `Vector GetBoundingMaxs()` | Get a vector containing max bounds in local space.
-`GetBoundingMaxsOriented` | `Vector GetBoundingMaxsOriented()` | Get a vector containing max bounds, centered on object, taking the object's orientation into account.
-`GetBoundingMins` | `Vector GetBoundingMins()` | Get a vector containing min bounds in local space.
-`GetBoundingMinsOriented` | `Vector GetBoundingMinsOriented()` | Get a vector containing min bounds, centered on object, taking the object's orientation into account.
-`GetCenter` | `Vector GetCenter()` | Get vector to center of object in world space.
-`GetClassname` | `string GetClassname()` | Get entity [classname][vdc:Classname].
-`GetForwardVector` | `Vector GetForwardVector()` | Get the forward vector of the entity in world space.
-`GetHealth` | `int GetHealth()` | Returns the current [health][vdc:Health].
-`GetLeftVector` | `Vector GetLeftVector()` | Get the right vector of the entity in world space.
-`GetMaxHealth` | `int GetMaxHealth()` | Returns the maximum health.
-`GetModelKeyValues` | `CScriptKeyValues GetModelKeyValues()` | Returns the [$keyvalues][vdc:$keyvalues] block of the entity's model as a [CScriptKeyValues](#CScriptKeyValues) object. Note that this is not the keyvalues of the entity itself.
-`GetModelName` | `string GetModelName()` | Returns the value of the entity's `model` keyvalue or `""`.
-`GetMoveParent` | `handle GetMoveParent()` | If in hierarchy, retrieves the entity's parent.
-`GetName` | `string GetName()` | Returns the [targetname][vdc:Targetname] of the entity.
-`GetOrigin` | `Vector GetOrigin()` | Returns this entity's local origin.
-`GetOwner` | `handle GetOwner()` | Gets this entity's owner.
-`GetPreTemplateName` | `string GetPreTemplateName()` | Get the entity name stripped of template unique decoration. This is the `&048` suffix added by templates that do not preserve the entity name.
-`GetRootMoveParent` | `handle GetRootMoveParent()` | If in hierarchy, walks up the hierarchy to find the root parent.
-`GetScriptId` | `string GetScriptId()` | Returns the thinkfunction keyvalue of the entity.
-`GetScriptScope` | `handle GetScriptScope()` | Retrieve the table storing the Entity Script data associated with this entity.
-`GetSoundDuration` | `float GetSoundDuration(string soundname, string actormodel)` | Returns float duration of the sound. {{todo|Does this work correctly only with .wav files?}}
-`GetTeam` | `int GetTeam()` | Get the team this entity is on.
-`GetUpVector` | `Vector GetUpVector()` | Get the up vector of the entity in world space.
-`GetVelocity` | `Vector GetVelocity()` | Get the velocity of the entity.
-`IsValid` | `bool IsValid()` | Whether the handle belongs to a valid entity.
-`NextMovePeer` | `handle NextMovePeer()` | Return the next entity in the same movement hierarchy.
-`PrecacheModel` | `void PrecacheModel(string modelname)` | Precache a model. Expensive.
-`PrecacheScriptSound` | `void PrecacheScriptSound(string soundname)` | Precache a sound. Expensive.
-`PrecacheSoundScript` | `void PrecacheSoundScript(string soundscript)` | Precache a sound for later playing. Expensive.
-`SetAbsOrigin` | `void SetAbsOrigin(Vector position)` | Set absolute origin.
-`SetAngles` | `void SetAngles(float pitch, float yaw, float roll)` | Set entity local angles ([pitch, yaw, roll][vdc:Angles]).
-`SetAngularVelocity` | `void SetAngularVelocity(float pitch, float yaw, float roll)` | Set the local angular velocity - takes float pitch, yaw, roll velocities.
-`SetForwardVector` | `void SetForwardVector(Vector forwardvec)` | Sets entity forward vector in local space.
-`SetHealth` | `void SetHealth(int health)` | Sets the current [health][vdc:Health].
-`SetMaxHealth` | `void SetMaxHealth(int health)` | Sets the maximum health.
-`SetModel` | `void SetModel(string modelname)` | Changes the model of the entity. Does not precache the model.
-`SetOrigin` | `void SetOrigin(Vector position)` | Set local origin. "Teleports" the entity.
-`SetOwner` | `void SetOwner(handle owner)` | Sets this entity's owner.
-`SetSize` | `void SetSize(Vector mins, Vector maxs)` | Sets the bounding box size.
-`SetTeam` | `void SetTeam(int team)` | Set the team this entity is on.
-`SetVelocity` | `void SetVelocity(Vector velocity)` | Set local velocity.
-`StopSound` | `void StopSound(string soundname)` | Stops a sound on this entity.
-`ValidateScriptScope` | `bool ValidateScriptScope()` | Ensure that an entity's script scope has been created.
+Signature | Description
+-- | --
+`bool __KeyValueFromInt(string key, int value)` | Sets entity [keyvalue][vdc:Keyvalue] from an integer.
+`bool __KeyValueFromFloat(string key, float value)` | Sets entity keyvalue from a float.
+`bool __KeyValueFromString(string key, string value)` | Sets entity keyvalue from a string.
+`bool __KeyValueFromVector(string key, Vector value)` | Sets entity keyvalue from a [Vector](#Vector).
+`void ConnectOutput(string output, string function)` | Adds an [I/O][vdc:I/O] connection that will call the named function when the specified output fires. 
+`void DisconnectOutput(string output, string function)` | Removes a connected script function from an I/O event.
+`void Destroy()` | Kills the entity.
+`void EmitSound(string soundname)` | Plays a sound from this entity.
+`int entindex()` | Returns the entity index.
+`Vector EyePosition()` | Get vector to the eye position - absolute coordinates.
+`handle FirstMoveChild()` | If in hierarchy, get the first move child.
+`Vector GetAngles()` | Get the entity local angles ([angles|pitch, yaw, roll][vdc:Angles]) as a Vector object.
+`Vector GetAngularVelocity()` | Get the local angular velocity - returns a Vector of pitch, yaw, roll.
+`Vector GetBoundingMaxs()` | Get a vector containing max bounds in local space.
+`Vector GetBoundingMaxsOriented()` | Get a vector containing max bounds, centered on object, taking the object's orientation into account.
+`Vector GetBoundingMins()` | Get a vector containing min bounds in local space.
+`Vector GetBoundingMinsOriented()` | Get a vector containing min bounds, centered on object, taking the object's orientation into account.
+`Vector GetCenter()` | Get vector to center of object in world space.
+`string GetClassname()` | Get entity [classname][vdc:Classname].
+`Vector GetForwardVector()` | Get the forward vector of the entity in world space.
+`int GetHealth()` | Returns the current [health][vdc:Health].
+`Vector GetLeftVector()` | Get the right vector of the entity in world space.
+`int GetMaxHealth()` | Returns the maximum health.
+`CScriptKeyValues GetModelKeyValues()` | Returns the [$keyvalues][vdc:$keyvalues] block of the entity's model as a [CScriptKeyValues](#CScriptKeyValues) object. Note that this is not the keyvalues of the entity itself.
+`string GetModelName()` | Returns the value of the entity's `model` keyvalue or `""`.
+`handle GetMoveParent()` | If in hierarchy, retrieves the entity's parent.
+`string GetName()` | Returns the [targetname][vdc:Targetname] of the entity.
+`Vector GetOrigin()` | Returns this entity's local origin.
+`handle GetOwner()` | Gets this entity's owner.
+`string GetPreTemplateName()` | Get the entity name stripped of template unique decoration. This is the `&048` suffix added by templates that do not preserve the entity name.
+`handle GetRootMoveParent()` | If in hierarchy, walks up the hierarchy to find the root parent.
+`string GetScriptId()` | Returns the thinkfunction keyvalue of the entity.
+`handle GetScriptScope()` | Retrieve the table storing the Entity Script data associated with this entity.
+`float GetSoundDuration(string soundname, string actormodel)` | Returns float duration of the sound. {{todo|Does this work correctly only with .wav files?}}
+`int GetTeam()` | Get the team this entity is on.
+`Vector GetUpVector()` | Get the up vector of the entity in world space.
+`Vector GetVelocity()` | Get the velocity of the entity.
+`bool IsValid()` | Whether the handle belongs to a valid entity.
+`handle NextMovePeer()` | Return the next entity in the same movement hierarchy.
+`void PrecacheModel(string modelname)` | Precache a model. Expensive.
+`void PrecacheScriptSound(string soundname)` | Precache a sound. Expensive.
+`void PrecacheSoundScript(string soundscript)` | Precache a sound for later playing. Expensive.
+`void SetAbsOrigin(Vector position)` | Set absolute origin.
+`void SetAngles(float pitch, float yaw, float roll)` | Set entity local angles ([pitch, yaw, roll][vdc:Angles]).
+`void SetAngularVelocity(float pitch, float yaw, float roll)` | Set the local angular velocity - takes float pitch, yaw, roll velocities.
+`void SetForwardVector(Vector forwardvec)` | Sets entity forward vector in local space.
+`void SetHealth(int health)` | Sets the current [health][vdc:Health].
+`void SetMaxHealth(int health)` | Sets the maximum health.
+`void SetModel(string modelname)` | Changes the model of the entity. Does not precache the model.
+`void SetOrigin(Vector position)` | Set local origin. "Teleports" the entity.
+`void SetOwner(handle owner)` | Sets this entity's owner.
+`void SetSize(Vector mins, Vector maxs)` | Sets the bounding box size.
+`void SetTeam(int team)` | Set the team this entity is on.
+`void SetVelocity(Vector velocity)` | Set local velocity.
+`void StopSound(string soundname)` | Stops a sound on this entity.
+`bool ValidateScriptScope()` | Ensure that an entity's script scope has been created.
+`void ApplyAbsVelocityImpulse(Vector impulse)` | Apply a Velocity Impulse as a world space impulse vector.
+`void ApplyLocalAngularVelocityImpulse(Vector impulse)` | Apply an Angular Velocity Impulse in entity local space. The direction of the input vector is the rotation axis, and the length is the magnitude of the impulse.
+`bool HasDataProp(string name)` | 
+`any GetDataProp(string name)` | 
+`void SetDataProp(string name, any value)` | 
+`bool HasSendProp(string name)` | 
+`any GetSendProp(string name)` | 
+`void SetSendProp(string name, any value)` | 
+`any GetSendPropArray(string name, int element)` | 
+`void SetSendPropArray(string name, int element, any value)` | 
+`table\|null GetTable(string name)` | 
 
 #### Hooks
 If one of these functions are declared in an Entity Script, the entity will run this function automatically in the appropriate situation. 
 
-Function | Signature | Description
--- | -- | --
-`InputInputName` | `bool InputInputName()` | Called when the entity receives an input from the I/O system. The name of the function needs to be `Input` followed by the name of the input in CamelCase, for example `InputFireUser1` for the FireUser1 input. The function needs to return a boolean value. Setting it to `true` allows the entity to process the input, while `false` cancels it.
-`OnPostSpawn` | `void OnPostSpawn()` | This is called after the entity has spawned.
-`Precache` | `void Precache()` | This is called during entity spawning and after restore to allow scripts to precache any resources they need.
+Signature | Description
+-- | --
+`bool InputInputName()` | Called when the entity receives an input from the I/O system. The name of the function needs to be `Input` followed by the name of the input in CamelCase, for example `InputFireUser1` for the FireUser1 input. The function needs to return a boolean value. Setting it to `true` allows the entity to process the input, while `false` cancels it.
+`void OnPostSpawn()` | This is called after the entity has spawned.
+`void Precache()` | This is called during entity spawning and after restore to allow scripts to precache any resources they need.
 
 
 ### CBaseAnimating
@@ -113,32 +152,32 @@ Extends [CBaseEntity](#CBaseEntity)
 Script handle class for animating entities such as props.
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`GetAttachmentAngles` | `Vector GetAttachmentAngles(int id)` | Get the attachment ID's angles as a pitch, yaw, roll vector.
-`GetAttachmentOrigin` | `Vector GetAttachmentOrigin(int id)` | Get the attachment ID's origin vector.
-`IsSequenceFinished` | `bool IsSequenceFinished()` | Ask whether the main sequence is done playing.
-`LookupAttachment` | `int LookupAttachment(string attachmentName)` | Get the named attachment ID.
-`SetBodygroup` | `void SetBodygroup(int groupIndex, int value)` | Sets the models bodygroup value by index.
+Signature | Description
+-- | --
+`Vector GetAttachmentAngles(int id)` | Get the attachment ID's angles as a pitch, yaw, roll vector.
+`Vector GetAttachmentOrigin(int id)` | Get the attachment ID's origin vector.
+`bool IsSequenceFinished()` | Ask whether the main sequence is done playing.
+`int LookupAttachment(string attachmentName)` | Get the named attachment ID.
+`void SetBodygroup(int groupIndex, int value)` | Sets the models bodygroup value by index.
 
 
 ### CBaseFlex
 Extends [CBaseAnimating](#CBaseAnimating)
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`GetCurrentScene` | `handle GetCurrentScene()` | Returns the instance of the oldest active scene entity (if any).
-`GetSceneByIndex` | `handle GetSceneByIndex(int index)` | Returns the instance of the scene entity at the specified index.
+Signature | Description
+-- | --
+`handle GetCurrentScene()` | Returns the instance of the oldest active scene entity (if any).
+`handle GetSceneByIndex(int index)` | Returns the instance of the scene entity at the specified index.
 
 
 ### CBasePlayer
 Extends [CBaseAnimating](#CBaseAnimating)
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`IsNoclipping` | `bool IsNoclipping()` | Returns true if the player is in noclip mode.
+Signature | Description
+-- | --
+`bool IsNoclipping()` | Returns true if the player is in noclip mode.
 
 
 ### CBaseMultiplayerPlayer
@@ -153,12 +192,12 @@ Extends [CBaseEntity](#CBaseEntity)
 Script handle class for [env_entity_maker][vdc:Env_entity_maker].
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`SpawnEntity` | `void SpawnEntity()` | Create an entity at the location of the maker
-`SpawnEntityAtEntityOrigin` | `void SpawnEntityAtEntityOrigin(handle entity)` | Create an entity at the location of a specified entity instance.
-`SpawnEntityAtLocation` | `void SpawnEntityAtLocation(Vector origin, Vector orientation)` | Create an entity at a specified location and orientation, orientation is Euler angle in degrees (pitch, yaw, roll).
-`SpawnEntityAtNamedEntityOrigin` | `void SpawnEntityAtNamedEntityOrigin(string targetname)` | Create an entity at the location of a named entity. If multiple entities have the same name, only the one with the lowest entity index will be targeted.
+Signature | Description
+-- | --
+`void SpawnEntity()` | Create an entity at the location of the maker
+`void SpawnEntityAtEntityOrigin(handle entity)` | Create an entity at the location of a specified entity instance.
+`void SpawnEntityAtLocation(Vector origin, Vector orientation)` | Create an entity at a specified location and orientation, orientation is Euler angle in degrees (pitch, yaw, roll).
+`void SpawnEntityAtNamedEntityOrigin(string targetname)` | Create an entity at the location of a named entity. If multiple entities have the same name, only the one with the lowest entity index will be targeted.
 
 
 ### CPointTemplate
@@ -248,25 +287,25 @@ printl( ent )
 Extends [CBaseEntity](#CBaseEntity)
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`AddBroadcastTeamTarget` | `void AddBroadcastTeamTarget(int index)` | Adds a team (by index) to the broadcast list.
-`EstimateLength` | `float EstimateLength()` | Returns length of this scene in seconds.
-`FindNamedEntity` | `handle FindNamedEntity(string reference)` | given an entity reference, such as !target, get actual entity from scene object.
-`IsPaused` | `bool IsPaused()` | If this scene is currently paused.
-`IsPlayingBack` | `bool IsPlayingBack()` | If this scene is currently playing.
-`LoadSceneFromString` | `bool LoadSceneFromString(string sceneName, string scene)` | Given a dummy scene name and a vcd string, load the scene.
-`RemoveBroadcastTeamTarget` | `void RemoveBroadcastTeamTarget(int index)` | Removes a team (by index) from the broadcast list.
+Signature | Description
+-- | --
+`void AddBroadcastTeamTarget(int index)` | Adds a team (by index) to the broadcast list.
+`float EstimateLength()` | Returns length of this scene in seconds.
+`handle FindNamedEntity(string reference)` | given an entity reference, such as !target, get actual entity from scene object.
+`bool IsPaused()` | If this scene is currently paused.
+`bool IsPlayingBack()` | If this scene is currently playing.
+`bool LoadSceneFromString(string sceneName, string scene)` | Given a dummy scene name and a vcd string, load the scene.
+`void RemoveBroadcastTeamTarget(int index)` | Removes a team (by index) from the broadcast list.
 
 
 ### CTriggerCamera
 Extends [CBaseEntity](#CBaseEntity)
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`GetFov` | `int GetFov()` | Get cameras current Field Of View setting as integer.
-`SetFov` | `void SetFov(int fov, float rate)` | Set cameras current FOV in integer degrees and FOV change rate as float.
+Signature | Description
+-- | --
+`int GetFov()` | Get cameras current Field Of View setting as integer.
+`void SetFov(int fov, float rate)` | Set cameras current FOV in integer degrees and FOV change rate as float.
 
 #### Hooks
 `void ScriptStartCameraShot(string shotType, handle sceneEntity, handle actor1, handle actor2, float duration)`
@@ -278,27 +317,27 @@ Called from SceneEntity in response to a CChoreoEvent::CAMERA sent from a VCD.
 Extends [CBaseEntity](#CBaseEntity)
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`GetFuturePosition` | `Vector GetFuturePosition(float x, float speed)` | Get a position on the track x seconds in the future.
+Signature | Description
+-- | --
+`Vector GetFuturePosition(float x, float speed)` | Get a position on the track x seconds in the future.
 
 
 ### CHostage
 Extends [CBaseEntity](#CBaseEntity)
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`IsBeingCarried` | `bool IsBeingCarried()` | Get whether the hostage is currently being carried or not. 
+Signature | Description
+-- | --
+`bool IsBeingCarried()` | Get whether the hostage is currently being carried or not. 
 
 
 ### CGameCoopMissionManager
 Extends [CBaseEntity](#CBaseEntity)
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`GetWaveNumber` | `int GetWaveNumber()` | Get the number of waves the players have completed.
+Signature | Description
+-- | --
+`int GetWaveNumber()` | Get the number of waves the players have completed.
 
 
 ### CEntities
@@ -331,31 +370,68 @@ for (local ent; ent = Entities.FindByName(ent, "weapon_*"); )
 * The string parameters of the `FindBy...` functions support the wildcard star `*`. In the above example, `FindByClassname` only returns either a handle of an entity whose classname begins with "`weapon_`" or it returns `null`.
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`CreateByClassname` | `handle CreateByClassname(string classname)` | Creates an entity by [classname][vdc:Classname] with the initial origin `(0,0,0)`. {{note|The classname keyvalue of an entity can be manipulated and does not necessarily reflect its code class. Also, there are entities that have a different classname than the one they are created with.}}
-`FindByClassname` | `handle FindByClassname(handle previous, string classname)` | Find entities by the value of their `classname` keyvalue.
-`FindByClassnameNearest` | `handle FindByClassnameNearest(string class, Vector origin, float radius)` | Find the entity by the value of its `classname` keyvalue nearest to the specified `origin`.
-`FindByClassnameWithin` | `handle FindByClassnameWithin(handle previous, string classname, Vector origin, float radius)` | Find entities by the value of their `classname` keyvalue within a `radius` around an `origin`.
-`FindByModel` | `handle FindByModel(handle previous, string modelname)` | Find entities by the value of their `model` keyvalue. {{tip|Useful to distinguish between entities with an identical classname keyvalue, for example {{ent|weapon_mp7}} and {{ent|weapon_mp5sd}}, see [Category: CS:GO Weapons][vdc:Manipulating_Weapons].}}
-`FindByName` | `handle FindByName(handle previous, string targetname)` | Find entities by the value of their [`targetname`][vdc:Targetname] keyvalue.
-`FindByNameNearest` | `handle FindByNameNearest(string targetname, Vector origin, float radius)` | Find entities by the value of their `targetname` keyvalue nearest to a point.
-`FindByNameWithin` | `handle FindByNameWithin(handle previous, string targetname, Vector origin, float radius)` | Find entities by the value of their `targetname` keyvalue within a radius.
-`FindByTarget` | `handle FindByTarget(handle previous, string target)` | Find entities by the value of their `target` keyvalue.
-`FindInSphere` | `handle FindInSphere(handle previous, Vector origin, float radius)` | Find entities within a `radius` around an `origin`.
-`First` | `handle First()` | Returns the first entity, typically [worldspawn][vdc:Worldspawn]. Equivalent to `Entities.Next(null)`
-`Next` | `handle Next(handle previous)` | At the given reference of a previously-found entity, returns the next one after it in the list.
-`IsValid` | `bool IsValid()` | Whether the handle belongs to a valid entity.
+Signature | Description
+-- | --
+`handle CreateByClassname(string classname)` | Creates an entity by [classname][vdc:Classname] with the initial origin `(0,0,0)`. {{note|The classname keyvalue of an entity can be manipulated and does not necessarily reflect its code class. Also, there are entities that have a different classname than the one they are created with.}}
+`handle FindByClassname(handle previous, string classname)` | Find entities by the value of their `classname` keyvalue.
+`handle FindByClassnameNearest(string class, Vector origin, float radius)` | Find the entity by the value of its `classname` keyvalue nearest to the specified `origin`.
+`handle FindByClassnameWithin(handle previous, string classname, Vector origin, float radius)` | Find entities by the value of their `classname` keyvalue within a `radius` around an `origin`.
+`handle FindByModel(handle previous, string modelname)` | Find entities by the value of their `model` keyvalue. {{tip|Useful to distinguish between entities with an identical classname keyvalue, for example {{ent|weapon_mp7}} and {{ent|weapon_mp5sd}}, see [Category: CS:GO Weapons][vdc:Manipulating_Weapons].}}
+`handle FindByName(handle previous, string targetname)` | Find entities by the value of their [`targetname`][vdc:Targetname] keyvalue.
+`handle FindByNameNearest(string targetname, Vector origin, float radius)` | Find entities by the value of their `targetname` keyvalue nearest to a point.
+`handle FindByNameWithin(handle previous, string targetname, Vector origin, float radius)` | Find entities by the value of their `targetname` keyvalue within a radius.
+`handle FindByTarget(handle previous, string target)` | Find entities by the value of their `target` keyvalue.
+`handle FindInSphere(handle previous, Vector origin, float radius)` | Find entities within a `radius` around an `origin`.
+`handle First()` | Returns the first entity, typically [worldspawn][vdc:Worldspawn]. Equivalent to `Entities.Next(null)`
+`handle Next(handle previous)` | At the given reference of a previously-found entity, returns the next one after it in the list.
+`bool IsValid()` | Whether the handle belongs to a valid entity.
+
+
+### Convars
+Script instance: `Convars`
+
+An interface for getting and setting convars on the server.
+
+#### Methods
+Signature | Description
+-- | --
+`number\|string\|null GetValue(string convar)` | Returns the convar as a float. May return null if no such convar.
+`string\|null GetStringValue(string convar)` | Returns the convar as a string. May return null if no such convar.
+`void SetValue(string convar, number\|string\|null value)` | Sets the value of the convar to a given value. Pass null to set a value to default.
+`string\|null GetClientValue(int client_index, string convar)` | Returns the convar value for the clientIndex as a string. Only works with client convars with the FCVAR_USERINFO flag.
+`void ExecuteCommand(string command)` | Executes the console command.
+
+
+### CGameEvents
+Script instance: `GameEvents`
+
+An interface for operating subscriptions to game events.
+
+#### Methods
+Signature | Description
+-- | --
+`int AddListener(string name, EventCallback callback)` | Subscribe to a game event, returns listener id to use when manually unsubscribing.
+`void RemoveListener(string name, int id)` | Unsubscribe a specific listener using its id.
+`void RemoveAllListeners(string name)` | Unsubscribe all listeners from event.
+
+* `bool EventCallback(EventData params)`
+
+* `table EventData`
+	* `string _event_name`
+	* `int _event_id`
+	* `any param1`
+	* `any param2` ...
+
 
 ### CPlayerVoiceListener
 * Broken! This class is implemented in CS:GO, but the required `PlayerVoiceListener` instance is not.
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`GetPlayerSpeechDuration` | `float GetPlayerSpeechDuration(int playerIndex)` | Returns the number of seconds the player has been continuously speaking.
-`IsPlayerSpeaking` | `bool IsPlayerSpeaking(int playerIndex)` | Returns whether the player specified is speaking.
-`IsValid` | `bool IsValid()` | Whether the handle belongs to a valid entity.
+Signature | Description
+-- | --
+`float GetPlayerSpeechDuration(int playerIndex)` | Returns the number of seconds the player has been continuously speaking.
+`bool IsPlayerSpeaking(int playerIndex)` | Returns whether the player specified is speaking.
+`bool IsValid()` | Whether the handle belongs to a valid entity.
 
 
 ### CScriptKeyValues
@@ -363,19 +439,19 @@ Script handle representation of a models [$keyvalues][vdc:$keyvalues] block.
 Sub keys are instances of the same class.
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`constructor` | |
-`FindKey` | `CScriptKeyValues FindKey(string key)` | Find a sub key by the key name.
-`GetFirstSubKey` | `CScriptKeyValues GetFirstSubKey()` | Return the first sub key object.
-`GetKeyBool` | `bool GetKeyBool(string key)` | Return the key value as a bool.
-`GetKeyFloat` | `float GetKeyFloat(string key)` | Return the key value as a float.
-`GetKeyInt` | `int GetKeyInt(string key)` | Return the key value as an integer.
-`GetKeyString` | `string GetKeyString(string key)` | Return the key value as a string.
-`GetNextKey` | `CScriptKeyValues GetNextKey()` | Return the next neighbor key object to the one the method is called on.
-`IsKeyEmpty` | `bool IsKeyEmpty(string key)` | Returns true if the named key has no value.
-`IsValid` | `bool IsValid()` | Whether the handle belongs to a valid key.
-`ReleaseKeyValues` | `void ReleaseKeyValues()` | Releases the contents of the instance.
+Signature | Description
+-- | --
+`constructor` | 
+`CScriptKeyValues FindKey(string key)` | Find a sub key by the key name.
+`CScriptKeyValues GetFirstSubKey()` | Return the first sub key object.
+`bool GetKeyBool(string key)` | Return the key value as a bool.
+`float GetKeyFloat(string key)` | Return the key value as a float.
+`int GetKeyInt(string key)` | Return the key value as an integer.
+`string GetKeyString(string key)` | Return the key value as a string.
+`CScriptKeyValues GetNextKey()` | Return the next neighbor key object to the one the method is called on.
+`bool IsKeyEmpty(string key)` | Returns true if the named key has no value.
+`bool IsValid()` | Whether the handle belongs to a valid key.
+`void ReleaseKeyValues()` | Releases the contents of the instance.
 
 
 ### CCallChainer
@@ -384,18 +460,18 @@ Function | Signature | Description
 Whenever a 'CCallChainer' object is created, a function named `Dispatch` followed by its given prefix will also be created, which  the class binds the environment of its `Call()` method to.
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`constructor` | `CCallChainer(string functionPrefix, table scope = null)` | Creates a CCallChainer object that'll collect functions that have a matching prefix in the given scope.
-`PostScriptExecute` | `void PostScriptExecute()` | Search for all non-native functions with matching prefixes, then push them into the `chains` table.
-`Call` | `bool Call(string event, any ...)` | Find an unprefixed function name in the `chains` table and call it with the given arguments.
+Signature | Description
+-- | --
+`constructor(string functionPrefix, table scope = null)` | Creates a CCallChainer object that'll collect functions that have a matching prefix in the given scope.
+`void PostScriptExecute()` | Search for all non-native functions with matching prefixes, then push them into the `chains` table.
+`bool Call(string event, any ...)` | Find an unprefixed function name in the `chains` table and call it with the given arguments.
 
 #### Members
-Instance | Type | Description
--- | -- | --
-`chains` | `table` | Contains names of unprefixed functions, each with an array of functions to call.
-`prefix` | `string` | Prefix that functions should have to be added into the `chains` table. Set by the constructor.
-`scope` | `table` | If set, seek functions in this scope instead. Set by the constructor.
+Name | Description
+-- | --
+`table chains` | Contains names of unprefixed functions, each with an array of functions to call.
+`string prefix` | Prefix that functions should have to be added into the `chains` table. Set by the constructor.
+`table scope` | If set, seek functions in this scope instead. Set by the constructor.
 
 
 ### CSimpleCallChainer
@@ -404,19 +480,19 @@ Intended to be simpler to use than [CCallChainer](#CCallChainer), the class 'CSi
 This class is also used internally by these [CBaseEntity](#CBaseEntity) hooks: `Precache()` and `OnPostSpawn()`.
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`constructor` | `CSimpleCallChainer(string functionPrefix, table scope = null, exactMatch = false)` | Creates a CSimpleCallChainer object that'll collect functions that have a matching prefix in the given scope, unless it seek for an exact name match.
-`PostScriptExecute` | `void PostScriptExecute()` | Begin searching for all non-native functions with matching prefixes, then push them into the `chain` array.
-`Call` | `bool Call(any ...)` | Call all functions inside the `chain` array with the given arguments.
+Signature | Description
+-- | --
+`constructor(string functionPrefix, table scope = null, exactMatch = false)` | Creates a CSimpleCallChainer object that'll collect functions that have a matching prefix in the given scope, unless it seek for an exact name match.
+`void PostScriptExecute()` | Begin searching for all non-native functions with matching prefixes, then push them into the `chain` array.
+`bool Call(any ...)` | Call all functions inside the `chain` array with the given arguments.
 
 #### Members
-Instance | Type | Description
--- | -- | --
-`chain` | `array` | All functions to be called by the `Call()` method.
-`exactMatch` | `bool` | If set, names of non-native functions and `prefix` must be an exact match.  Set by the constructor.
-`prefix` | `string` | Prefix that functions should have to be added into the `chain` array. Set by the constructor.
-`scope` | `table` | If set, seek functions in this scope instead. Set by the constructor.
+Name | Description
+-- | --
+`array chain` | All functions to be called by the `Call()` method.
+`bool exactMatch` | If set, names of non-native functions and `prefix` must be an exact match.  Set by the constructor.
+`string prefix` | Prefix that functions should have to be added into the `chain` array. Set by the constructor.
+`table scope` | If set, seek functions in this scope instead. Set by the constructor.
 
 
 ### LateBinder
@@ -448,8 +524,8 @@ delete lateBinder;
 When End() is called, all of the unresolved symbols in the tables and arrays will be resolved, any left unresolved will become a string prepended with '~', which later code can deal with.
 
 #### Methods
-Function | Signature | Description
--- | -- | --
+Signature | Description
+-- | --
 `Begin` | - | `End`
 `EstablishDelegation` | - | `HookRootMetamethod`
 `Log` | - | `m_bindNamesStack`
@@ -463,12 +539,12 @@ Function | Signature | Description
 The built-in [Squirrel class](http://squirrel-lang.org/doc/sqstdlib2.pdf#Regexp%20class) for regular expressions.
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`constructor` | `regexp()` | 
-`capture` | `[table] capture(str, [start])` | Returns an array of tables containing two indexes("begin" and "end")of the first match of the regular expression in the string str. An array entry is created for each captured sub expressions. If no match occurs returns null. The search starts from the index start of the string, if start is omitted the search starts from the beginning of the string. 
-`match` | `bool match(str)` | Returns a true if the regular expression matches the string str, otherwise returns false. 
-`search` | `table search(str, [start])` | Returns a table containing two indexes("begin" and "end") of the first match of the regular expression in the string str, otherwise if no match occurs returns null. The search starts from the index start of the string, if start is omitted the search starts from the beginning of the string. 
+Signature | Description
+-- | --
+`regexp()` | 
+`[table] capture(str, [start])` | Returns an array of tables containing two indexes("begin" and "end")of the first match of the regular expression in the string str. An array entry is created for each captured sub expressions. If no match occurs returns null. The search starts from the index start of the string, if start is omitted the search starts from the beginning of the string. 
+`bool match(str)` | Returns a true if the regular expression matches the string str, otherwise returns false. 
+`table search(str, [start])` | Returns a table containing two indexes("begin" and "end") of the first match of the regular expression in the string str, otherwise if no match occurs returns null. The search starts from the index start of the string, if start is omitted the search starts from the beginning of the string. 
 `subexpcount` |  | 
 
 
@@ -478,157 +554,201 @@ Squirrel equivalent of the js Vector class.
 Three-dimensional vector.
 
 Has overloaded operations for the following:
-`Vector * number`
-`Vector + Vector`
-`Vector - Vector`
+* `Vector * number`
+* `Vector + Vector`
+* `- Vector`
+* `clone Vector`
+* `Vector[0 \| 1 \| 2]`
+* `Vector['x' \| 'y' \| 'z']`
+* `foreach(idx,val in Vector)`
 
 #### Methods
-Function | Signature | Description
--- | -- | --
-`constructor` | `Vector(float x = 0, float y = 0, float z = 0)` | Creates a new vector with the specified Cartesian coordiantes.
-`Cross` | `float Cross(Vector factor)` | The [vector product][wiki:Cross product] of two vectors. Returns a vector orthogonal to the input vectors.
-`Dot` | `float Dot(Vector factor)` | The [scalar product][wiki:Dot product] of two vectors. 
-`Length` | `float Length()` | Length of the vector.
-`LengthSqr` | `float LengthSqr()` | Length of the vector squared. Cheaper than the above method.
-`Length2D` | `float Length2D()` | Returns the length of the vector on the x-y plane.
-`Length2DSqr` | `float Length2DSqr()` | Returns the square of the length of the vector on the x-y plane. Cheaper than the above method.
-`Norm` | `float Norm()` | Normalises the vector, returns the vector length.
-`ToKVString` | `string ToKVString()` | Returns a string without separations commas.
+Signature | Description
+-- | --
+`constructor(float x = 0, float y = 0, float z = 0)` | Creates a new vector with the specified Cartesian coordiantes.
+`bool IsValid()` | Checks if the vector's components (x, y, z) are all valid floating-point numbers, not infinite or NaN (Not a Number).
+`bool IsZero()` | Checks if a vector's components (x, y, z) are all equal to zero.
+`float Cross(Vector factor)` | The [vector product][wiki:Cross product] of two vectors. Returns a vector orthogonal to the input vectors.
+`float Dot(Vector factor)` | The [scalar product][wiki:Dot product] of two vectors. 
+`float Length()` | Length of the vector.
+`float LengthSqr()` | Length of the vector squared. Cheaper than the above method.
+`float Length2D()` | Returns the length of the vector on the x-y plane.
+`float Length2DSqr()` | Returns the square of the length of the vector on the x-y plane. Cheaper than the above method.
+`Vector Negate()` | Inverts the direction of the vector, changing its components to their respective negatives.
+`float Norm()` | Normalises the vector, returns the vector length.
+`Vector Normalized()` | Returns a normalized copy of the vector.
+`string ToKVString()` | Returns a string without separations commas.
+`Vector2D ToVector2D()` | Returns a new Vector2D out of vector's x, y coordinates.
 
 #### Members
-Instance | Type | Description
--- | -- | --
-`x` | `float` | Cartesian X axis.
-`y` | `float` | Cartesian Y axis.
-`z` | `float` | Cartesian Z axis.
+Name | Description
+-- | --
+`float x` | Cartesian X axis.
+`float y` | Cartesian Y axis.
+`float z` | Cartesian Z axis.
 
 
 ## Global functions
 ### Printing and drawing
 
-Function | Signature | Description
--- | -- | --
-`DebugDrawBox` | `void DebugDrawBox(vector origin, vector mins, vector maxs, int r, int g, int b, int alpha, float duration)` | Draw a debug overlay box in the specified color for the specified duration with two corners being `origin + mins` and `origin + maxs`. The `alpha` is the fill rate (0-255). Set duration to 0 if drawn every tick.
-`DebugDrawBoxAngles` | `void DebugDrawBoxAngles(Vector origin, Vector mins, Vector maxs, Vector angles, int r, int g, int b, int alpha, float duration)` | Draw a debug overlay box with angles in the specified color for the specified duration with two corners being `origin + mins` and `origin + maxs` + `angles`. The `alpha` is the fill rate (0-255). Set duration to 0 if drawn every tick.
-`DebugDrawLine` | `void DebugDrawLine(Vector start, Vector end, int r, int g, int b, bool noDepthTest, float duration)` | Draw a debug line between the points `start` and `end` in the specified color for the specified duration. Set duration to 0 if drawn every tick.
-`Msg` | `void Msg(string message)` | Equivalent to `print`
-`print` | `void print(string message)` | Prints the given message to the developer console.
-`printl` | `void printl(string message)` | Prints the given message to the developer console with newline. Equivalent to `print(message + "\n")`
-`ScriptPrintMessageCenterAll` | `void ScriptPrintMessageCenterAll(string message)` | Prints an alert message in the center of the screen to all players.
-`ScriptPrintMessageCenterAllWithParams` | `void ScriptPrintMessageCenterAllWithParams(string message, string param1, string param2, string param3)` | Prints an alert message in the center print method to all players. Needs to pass token/message.
-`ScriptPrintMessageCenterTeam` | `void ScriptPrintMessageCenterTeam(int, string)` | Prints an alert message in the center of the screen to the specified [team](#Team Index).
-`ScriptPrintMessageChatAll` | `void ScriptPrintMessageChatAll(string message)` | Prints a message in chat to all players.
-`ScriptPrintMessageChatTeam` | `void ScriptPrintMessageChatTeam(int team, string message)` | Prints a message in chat to the specified team.
+Signature | Description
+-- | --
+`void DebugDrawBox(vector origin, vector mins, vector maxs, int r, int g, int b, int alpha, float duration)` | Draw a debug overlay box in the specified color for the specified duration with two corners being `origin + mins` and `origin + maxs`. The `alpha` is the fill rate (0-255). Set duration to 0 if drawn every tick.
+`void DebugDrawBoxAngles(Vector origin, Vector mins, Vector maxs, Vector angles, int r, int g, int b, int alpha, float duration)` | Draw a debug overlay box with angles in the specified color for the specified duration with two corners being `origin + mins` and `origin + maxs` + `angles`. The `alpha` is the fill rate (0-255). Set duration to 0 if drawn every tick.
+`void DebugDrawLine(Vector start, Vector end, int r, int g, int b, bool noDepthTest, float duration)` | Draw a debug line between the points `start` and `end` in the specified color for the specified duration. Set duration to 0 if drawn every tick.
+`void Msg(string message)` | Equivalent to `print`
+`void print(string message)` | Prints the given message to the developer console.
+`void printl(string message)` | Prints the given message to the developer console with newline. Equivalent to `print(message + "\n")`
+`void ScriptPrintMessageCenterAll(string message)` | Prints an alert message in the center of the screen to all players.
+`void ScriptPrintMessageCenterAllWithParams(string message, string param1, string param2, string param3)` | Prints an alert message in the center print method to all players. Needs to pass token/message.
+`void ScriptPrintMessageCenterTeam(int, string)` | Prints an alert message in the center of the screen to the specified [team](#Team Index).
+`void ScriptPrintMessageChatAll(string message)` | Prints a message in chat to all players.
+`void ScriptPrintMessageChatTeam(int team, string message)` | Prints a message in chat to the specified team.
 {{Warning|Game crashes for other team numbers than the above!}}
-`ShowMessage` | `void ShowMessage(string)` | Print a hud message on all clients. {{Note|Uses localized strings as found in `/scripts/titles.txt`}}
-`__DumpScope` | `void __DumpScope(int indentation, table scope)` | Dumps the contents of scope.
+`void ShowMessage(string)` | Print a hud message on all clients. {{Note|Uses localized strings as found in `/scripts/titles.txt`}}
+`void __DumpScope(int indentation, table scope)` | Dumps the contents of scope.
 
 
 ### Training Course
 
-Function | Signature | Description
--- | -- | --
-`ScriptGetBestTrainingCourseTime` | `int ScriptGetBestTrainingCourseTime()` | Gets the player's best time for completing the timed course.
-`ScriptGetPlayerCompletedTraining` | `bool ScriptGetPlayerCompletedTraining()` | Returns true if the player has completed the initial portion of the training map.
-`ScriptGetValveTrainingCourseTime` | `int ScriptGetValveTrainingCourseTime()` | Gets Valve's best time for completing the timed course.
-`ScriptHighlightAmmoCounter` | `void ScriptHighlightAmmoCounter()` | Sends an event that is just used by the instructor system to show a hint highlighting the ammo counter.
-`ScriptSetBestTrainingCourseTime` | `void ScriptSetBestTrainingCourseTime(int time)` | Sets the player's best time for completing the timed course.
-`ScriptSetMiniScoreHidden` | `void ScriptSetMiniScoreHidden(bool hide)` | Toggles the visibility of the miniscoreboard hud element.
-`ScriptSetPlayerCompletedTraining` | `void ScriptSetPlayerCompletedTraining(bool completed)` | Sets whether the player has completed the initial portion of the training map.
-`ScriptSetRadarHidden` | `void ScriptSetRadarHidden(bool hide)` | Toggles the visibility of the radar hud element.
-`ScriptShowExitDoorMsg` | `void ScriptShowExitDoorMsg()` | Shows a message box in trainign when the player exits through the exit door
-`ScriptShowFinishMsgBox` | `void ScriptShowFinishMsgBox()` | Shows a message box to let players know what to do next after finishing the training course.
-`ScriptTrainingGivePlayerAmmo` | `void ScriptTrainingGivePlayerAmmo()` | Refills ammo to max for all weapons the player has (only works in training).
+Signature | Description
+-- | --
+`int ScriptGetBestTrainingCourseTime()` | Gets the player's best time for completing the timed course.
+`bool ScriptGetPlayerCompletedTraining()` | Returns true if the player has completed the initial portion of the training map.
+`int ScriptGetValveTrainingCourseTime()` | Gets Valve's best time for completing the timed course.
+`void ScriptHighlightAmmoCounter()` | Sends an event that is just used by the instructor system to show a hint highlighting the ammo counter.
+`void ScriptSetBestTrainingCourseTime(int time)` | Sets the player's best time for completing the timed course.
+`void ScriptSetMiniScoreHidden(bool hide)` | Toggles the visibility of the miniscoreboard hud element.
+`void ScriptSetPlayerCompletedTraining(bool completed)` | Sets whether the player has completed the initial portion of the training map.
+`void ScriptSetRadarHidden(bool hide)` | Toggles the visibility of the radar hud element.
+`void ScriptShowExitDoorMsg()` | Shows a message box in trainign when the player exits through the exit door
+`void ScriptShowFinishMsgBox()` | Shows a message box to let players know what to do next after finishing the training course.
+`void ScriptTrainingGivePlayerAmmo()` | Refills ammo to max for all weapons the player has (only works in training).
 
 
 ### [Creating a Co-op Strike Map][vdc:Co-op Strike]
 
-Function | Signature | Description
--- | -- | --
-`ScriptCoopCollectBonusCoin` | `void ScriptCoopCollectBonusCoin()` | Marks one of the [bonus coins][vdc:Item coop coin] as collected.
-`ScriptCoopGiveC4sToCTs` | `void ScriptCoopGiveC4sToCTs(int)` | Will give the number of specified [C4][vdc:Weapon_c4]s to all alive CT players.
-`ScriptCoopMissionGetMissionNumber` | `int ScriptCoopMissionGetMissionNumber()` | Gets the mission number for the current map - maps can have multiple missions on them.
-`ScriptCoopMissionRespawnDeadPlayers` | `void ScriptCoopMissionRespawnDeadPlayers()` | Respawns players only.
-`ScriptCoopMissionSetDeadPlayerRespawnEnabled` | `void ScriptCoopMissionSetDeadPlayerRespawnEnabled(bool)` | Controls whether player respawns can happen.
-`ScriptCoopMissionSetNextRespawnIn` | `void ScriptCoopMissionSetNextRespawnIn(float, bool)` | Set the next respawn wave to happen in this many seconds.
-`ScriptCoopMissionSpawnFirstEnemies` | `void ScriptCoopMissionSpawnFirstEnemies(int)` | Spawns the first wave of enemies in coop.
-`ScriptCoopMissionSpawnNextWave` | `void ScriptCoopMissionSpawnNextWave(int)` | Tells the next wave of enemies to spawn in coop.  Also respawns player.
-`ScriptCoopResetRoundStartTime` | `void ScriptCoopResetRoundStartTime()` | Resets the round time and starts the mission.
-`ScriptCoopSetBotQuotaAndRefreshSpawns` | `void ScriptCoopSetBotQuotaAndRefreshSpawns(int)` | Sets the [bot quota][vdc:bot_quota] considering the # of players connected and refreshes the spawns.
-`ScriptCoopExtendRoundDurationTime` | `void ScriptCoopExtendRoundDurationTime(float)` | Extends the round time after checkpoint during the mission.
-`ScriptCoopToggleEntityOutlineHighlights` | `void ScriptCoopToggleEntityOutlineHighlights(bool)` | Highlights all dropped weapons for players, or removes all highlights.
-`ScriptMissionResetDangerZones` | `void ScriptMissionResetDangerZones()` | Resets all danger zone entities.
-`ScriptMissionCreateAndDetonateDangerZone` | `void ScriptMissionCreateAndDetonateDangerZone(Vector, Vector)` | Creates and detonates a danger zone at the given location moving towards target location.
+Signature | Description
+-- | --
+`void ScriptCoopCollectBonusCoin()` | Marks one of the [bonus coins][vdc:Item coop coin] as collected.
+`void ScriptCoopGiveC4sToCTs(int)` | Will give the number of specified [C4][vdc:Weapon_c4]s to all alive CT players.
+`int ScriptCoopMissionGetMissionNumber()` | Gets the mission number for the current map - maps can have multiple missions on them.
+`void ScriptCoopMissionRespawnDeadPlayers()` | Respawns players only.
+`void ScriptCoopMissionSetDeadPlayerRespawnEnabled(bool)` | Controls whether player respawns can happen.
+`void ScriptCoopMissionSetNextRespawnIn(float, bool)` | Set the next respawn wave to happen in this many seconds.
+`void ScriptCoopMissionSpawnFirstEnemies(int)` | Spawns the first wave of enemies in coop.
+`void ScriptCoopMissionSpawnNextWave(int)` | Tells the next wave of enemies to spawn in coop.  Also respawns player.
+`void ScriptCoopResetRoundStartTime()` | Resets the round time and starts the mission.
+`void ScriptCoopSetBotQuotaAndRefreshSpawns(int)` | Sets the [bot quota][vdc:bot_quota] considering the # of players connected and refreshes the spawns.
+`void ScriptCoopExtendRoundDurationTime(float)` | Extends the round time after checkpoint during the mission.
+`void ScriptCoopToggleEntityOutlineHighlights(bool)` | Highlights all dropped weapons for players, or removes all highlights.
+`void ScriptMissionResetDangerZones()` | Resets all danger zone entities.
+`void ScriptMissionCreateAndDetonateDangerZone(Vector, Vector)` | Creates and detonates a danger zone at the given location moving towards target location.
 
 
 ### Premier Mode
 
-Function | Signature | Description
--- | -- | --
-`ScriptLobbyMapVetoFinished` | `void ScriptLobbyMapVetoFinished(string mapname, bool, bool, string)` | Switch to the selected map after lobby map veto finished.
+Signature | Description
+-- | --
+`void ScriptLobbyMapVetoFinished(string mapname, bool, bool, string)` | Switch to the selected map after lobby map veto finished.
 
 
 ### Math
 
-The built-in [http://www.squirrel-lang.org/mainsite/doc/sqstdlib2.html#d0e1519 Squirrel math library].
+The built-in [Squirrel math library](http://squirrel-lang.org/doc/sqstdlib2.pdf#page=15).
 
-Function | Signature | Description
--- | -- | --
-`abs` | ` int abs(float x)` | Returns the absolute value of `x` as an integer.
-`acos` | ` float acos(float x)` | Returns the arccosine of `x`.
-`asin` | ` float asin(float x)` | Returns the arcsine of `x`.
-`atan` | ` float atan(float x)` | Returns the arctangent of `x`.
-`atan2` | ` float atan2(float x, float y)` | Returns the arctangent of `x/y`.
-`ceil` | ` float ceil(float x)` | Returns a float value representing the smallest integer that is greater than or equal to `x`.
-`cos` | ` float cos(float x)` | Returns the cosine of `x`.
-`exp` | ` float exp(float x)` | Returns the exponential value (`e^x`) of the float parameter `x`.
-`fabs` | ` float fabs(float x)` | Returns the absolute value of `x` as a float.
-`floor` | ` float floor(float x)` | Returns a float value representing the largest integer that is less than or equal to `x`.
-`log` | ` float log(float x)` | Returns the natural logarithm of `x`.
-`log10` | ` float log10(float x)` | Returns the logarithm base-10 of `x`.
-`pow` | ` float pow(float x, float y)` | Returns `x` raised to the power of `y`.
-`rand` | ` int rand()` | Returns a pseudorandom integer in the range 0 to `RAND_MAX`.
-`sin` | ` float sin(float x)` | Returns the sine of `x`.
-`sqrt` | ` float sqrt(float x)` | Returns the square root of `x`.
-`srand` | ` void srand(float seed)` | Sets the starting point for generating a series of pseudorandom integers.
-`tan` | ` float tan(float x)` | Returns the tangent of `x`.
+Signature | Description
+-- | --
+`int abs(float x)` | Returns the absolute value of `x` as an integer.
+`float acos(float x)` | Returns the arccosine of `x`.
+`float asin(float x)` | Returns the arcsine of `x`.
+`float atan(float x)` | Returns the arctangent of `x`.
+`float atan2(float x, float y)` | Returns the arctangent of `x/y`.
+`float ceil(float x)` | Returns a float value representing the smallest integer that is greater than or equal to `x`.
+`float cos(float x)` | Returns the cosine of `x`.
+`float exp(float x)` | Returns the exponential value (`e^x`) of the float parameter `x`.
+`float fabs(float x)` | Returns the absolute value of `x` as a float.
+`float floor(float x)` | Returns a float value representing the largest integer that is less than or equal to `x`.
+`float log(float x)` | Returns the natural logarithm of `x`.
+`float log10(float x)` | Returns the logarithm base-10 of `x`.
+`float pow(float x, float y)` | Returns `x` raised to the power of `y`.
+`int rand()` | Returns a pseudorandom integer in the range 0 to `RAND_MAX`.
+`float sin(float x)` | Returns the sine of `x`.
+`float sqrt(float x)` | Returns the square root of `x`.
+`void srand(float seed)` | Sets the starting point for generating a series of pseudorandom integers.
+`float tan(float x)` | Returns the tangent of `x`.
 
+#### Added with Parabellum
+Signature | Description
+-- | --
+`number min(number x)` | Returns the smaller of the given values.
+`number max(number x)` | Returns the greater of the given values.
+`number clamp(number x, number y)` | Returns a value limited to a specified range, returning the value if it's within the range, or the nearest range boundary if it's outside.
+`bool isfinite(float x)` | Checks if a given floating-point number is finite, meaning it is neither infinite nor NaN (Not a Number).
+`bool isnan(float x)` | Checks if a floating-point number is NaN (Not a Number).
+
+### Tracing
+Signature | Description
+-- | --
+`TraceResult TraceRay({ Vector startpos, Vector endpos, handle ignore = null, FilterEntityCallback callback = null, int mask = MASK_VISIBLE_AND_NPCS, ETraceType type = TRACE_EVERYTHING } options)` | 
+`TraceResult TraceHull({ Vector startpos, Vector endpos, Vector hullmin, Vector hullmax, handle ignore = null, FilterEntityCallback callback = null, int mask = MASK_VISIBLE_AND_NPCS, ETraceType type = TRACE_EVERYTHING } options)` | 
+`void EnumerateEntities({ Vector startpos, Vector endpos, EnumerateCallback callback, EPartitionFlags flags = PARTITION_ENGINE_SOLID_EDICTS } options)` | 
+`void EnumerateEntitiesHull({ Vector startpos, Vector endpos, Vector hullmin, Vector hullmax, EnumerateCallback callback, EPartitionFlags flags = PARTITION_ENGINE_SOLID_EDICTS } options)` | 
+`void EnumerateEntitiesAtPoint({ Vector pos, EnumerateCallback callback, EPartitionFlags flags = PARTITION_ENGINE_SOLID_EDICTS } options)` | 
+`void EnumerateEntitiesInBox({ Vector mins, Vector maxs, EnumerateCallback callback, EPartitionFlags flags = PARTITION_ENGINE_SOLID_EDICTS } options)` | 
+`void EnumerateEntitiesSphere({ Vector center, float radius, EnumerateCallback callback, EPartitionFlags flags = PARTITION_ENGINE_SOLID_EDICTS } options)` | 
+
+* `table TraceResult`
+	* `float fraction`
+	* `bool hit`
+	* `handle enthit`
+	* `bool allsolid`
+	* `Vector startpos`
+	* `Vector endpos`
+	* `bool startsolid`
+	* `Vector plane_normal`
+	* `float plane_dist`
+	* `string surface_name`
+	* `int surface_flags`
+	* `int surface_props`
+
+* `bool EnumerateCallback(handle entity)`
+* `bool FilterEntityCallback(handle entity)`
 
 ### Other
-
-Function | Signature | Description
--- | -- | --
-`Assert` | `void Assert(exp, string message = null)` | Throws an exception if exp equates to false, optionally with message.
-`CreateProp` | `handle CreateProp(string classname, Vector origin, string model, int animation)` | Create a prop with the specified class and model. Both [prop_physics][vdc:Prop_physics], [prop_dynamic][vdc:Prop_physics] as well as some other entity classes with models work. Does not precache the model.
-`CreateSceneEntity` | `CSceneEntity CreateSceneEntity(string scene)` | Create a scene entity to play the specified scene [.vcd file][vdc:VCD].
-`DispatchParticleEffect` | `void DispatchParticleEffect(string particle, Vector position, Vector orientation)` | Dispatches a one-off particle system. See [List of CS:GO Particles][vdc:List of CS:GO Particles]. Does not work if the particle is not precached.{{how}} {{note|Looped animations will stay until the round is reset.}}
-`DoIncludeScript` | `bool DoIncludeScript(string filename, table scope)` | Execute the script file `"csgo/scripts/vscripts/" + filename` in the scope of `scope`. The extension `.nut` can be omitted. Returns true if the script was found and executed, otherwise false.
-`IncludeScript` | `bool IncludeScript(string filename, table scope = null)` | Execute the script file `"csgo/scripts/vscripts/" + filename` in the scope of `scope`, `this` by default. The extension `.nut` can be omitted. Returns true if the script was found and executed, otherwise false.
-`DoEntFire` | `void DoEntFire(string target, string action, string value, float delay, handle activator, handle caller)` | Generate an entity [I/O][vdc:I/O] event.
-`EntFire` | `void EntFire(string target, string action, string value = "", float delay = 0.0, handle activator = null)` | Generate an entity I/O event.
-`EntFireByHandle` | `void EntFireByHandle(handle target, string action, string value, float delay, handle activator, handle caller)` | Generate an entity I/O event.
-`FrameTime` | `float FrameTime()` | Get the time spent on the server in the last frame.
-`GetDeveloperLevel` | `int GetDeveloperLevel()` | Gets the level of the developer mode. Equivalent to `developer()`.
-`GetMapName` | `string GetMapName()` | Get the name of the map, e.g. `"de_dust2"`.
-`LoopSinglePlayerMaps` | `bool LoopSinglePlayerMaps()` | Returns the boolean value of the ConVar `loopsingleplayermaps`, i.e. whether the single player maps are run in a continuous loop.
-`PrintHelp` | `void PrintHelp(string string = "*", bool exact = false)` | Output help for script functions, optionally with a search string.
-`RandomFloat` | `float RandomFloat(float min, float max)` | Generate a random floating point number within a range, inclusive.
-`RandomInt` | `int RandomInt(int min, int max)` | Generate a random integer within a range, inclusive.
-`RecordAchievementEvent` | `void RecordAchievementEvent(string, int)` | Records achievement event or progress.
-`RetrieveNativeSignature` | `void RetrieveNativeSignature(string nativeFunction)` | 
-`ScriptGetGameMode` | `int ScriptGetGameMode()` | Gets the current [game mode][vdc:Game_mode].
-`ScriptGetGameType` | `int ScriptGetGameType()` | Gets the current [game type][vdc:Game_type].
-`ScriptGetRoundsPlayed` | `int ScriptGetRoundsPlayed()` | Get the number of rounds that any team has won so far. {{Warning | Drawn rounds are not counted, except they were ended using a [game_round_end][vdc:Game_round_end] entity.}}
-`ScriptIsLocalPlayerUsingController` | `bool ScriptIsLocalPlayerUsingController()` | Returns whether the player is playing with a controller or not.
-`ScriptIsWarmupPeriod` | `bool ScriptIsWarmupPeriod()` | Is it warmup or not.
-`SendToConsole` | `void SendToConsole(string command)` | Send a string to the console as a client command. The command is executed through the local player or listen server host. If no player is found, this function will only print the developer message `Cannot execute "<command>", no player` in the console.
-`SendToConsoleServer` | `void SendToConsoleServer(string command)` | Send a string that gets executed on the server as a ServerCommand using [whitelistcmd][vdc:Whitelistcmd]. Commands or ConVars that are not whitelisted are not executed or changed.
-`Time` | `float Time()` | Get the current server time in seconds.
-`TraceLine` | `float TraceLine(Vector start, Vector end, handle ignore)` | Given 2 points and an entity to ignore, returns fraction along line that only hits world.
-`TraceLinePlayersIncluded` | `float TraceLinePlayersIncluded(Vector start, Vector end, handle ignore)` | Given 2 points and entity to ignore, returns fraction along line that hits world, models, players and NPCs. {{Note| Blocking entities are not limited to [player][vdc:Player], almost everything will block it.}}
-`UniqueString` | `string UniqueString(string suffix = "")` | Generate a string guaranteed to be unique across the life of the script VM, with an optional root string. Useful for adding data to tables when not sure what keys are already in use in that table. Equivalent to `DoUniqueString(suffix)`.
-`DoUniqueString` | `string DoUniqueString(string suffix)` | Generate a string guaranteed to be unique across the life of the script VM, with an optional root string. Useful for adding data to tables when not sure what keys are already in use in that table.
-`__ReplaceClosures` | `void __ReplaceClosures(function script, table scope)` | Internal function called in `script_reload_` server commands.
+Signature | Description
+-- | --
+`void Assert(exp, string message = null)` | Throws an exception if exp equates to false, optionally with message.
+`handle CreateProp(string classname, Vector origin, string model, int animation)` | Create a prop with the specified class and model. Both [prop_physics][vdc:Prop_physics], [prop_dynamic][vdc:Prop_physics] as well as some other entity classes with models work. Does not precache the model.
+`CSceneEntity CreateSceneEntity(string scene)` | Create a scene entity to play the specified scene [.vcd file][vdc:VCD].
+`void DispatchParticleEffect(string particle, Vector position, Vector orientation)` | Dispatches a one-off particle system. See [List of CS:GO Particles][vdc:List of CS:GO Particles]. Does not work if the particle is not precached.{{how}} {{note|Looped animations will stay until the round is reset.}}
+`bool DoIncludeScript(string filename, table scope)` | Execute the script file `"csgo/scripts/vscripts/" + filename` in the scope of `scope`. The extension `.nut` can be omitted. Returns true if the script was found and executed, otherwise false.
+`bool IncludeScript(string filename, table scope = null)` | Execute the script file `"csgo/scripts/vscripts/" + filename` in the scope of `scope`, `this` by default. The extension `.nut` can be omitted. Returns true if the script was found and executed, otherwise false.
+`void DoEntFire(string target, string action, string value, float delay, handle activator, handle caller)` | Generate an entity [I/O][vdc:I/O] event.
+`void EntFire(string target, string action, string value = "", float delay = 0.0, handle activator = null)` | Generate an entity I/O event.
+`void EntFireByHandle(handle target, string action, string value, float delay, handle activator, handle caller)` | Generate an entity I/O event.
+`float FrameTime()` | Get the time spent on the server in the last frame.
+`int GetDeveloperLevel()` | Gets the level of the developer mode. Equivalent to `developer()`.
+`string GetMapName()` | Get the name of the map, e.g. `"de_dust2"`.
+`bool LoopSinglePlayerMaps()` | Returns the boolean value of the ConVar `loopsingleplayermaps`, i.e. whether the single player maps are run in a continuous loop.
+`void PrintHelp(string string = "*", bool exact = false)` | Output help for script functions, optionally with a search string.
+`float RandomFloat(float min, float max)` | Generate a random floating point number within a range, inclusive.
+`int RandomInt(int min, int max)` | Generate a random integer within a range, inclusive.
+`void RecordAchievementEvent(string, int)` | Records achievement event or progress.
+`void RetrieveNativeSignature(string nativeFunction)` | 
+`int ScriptGetGameMode()` | Gets the current [game mode][vdc:Game_mode].
+`int ScriptGetGameType()` | Gets the current [game type][vdc:Game_type].
+`int ScriptGetRoundsPlayed()` | Get the number of rounds that any team has won so far. {{Warning | Drawn rounds are not counted, except they were ended using a [game_round_end][vdc:Game_round_end] entity.}}
+`bool ScriptIsLocalPlayerUsingController()` | Returns whether the player is playing with a controller or not.
+`bool ScriptIsWarmupPeriod()` | Is it warmup or not.
+`void SendToConsole(string command)` | Send a string to the console as a client command. The command is executed through the local player or listen server host. If no player is found, this function will only print the developer message `Cannot execute "<command>", no player` in the console.
+`void SendToConsoleServer(string command)` | Send a string that gets executed on the server as a ServerCommand using [whitelistcmd][vdc:Whitelistcmd]. Commands or ConVars that are not whitelisted are not executed or changed.
+`float Time()` | Get the current server time in seconds.
+`float TraceLine(Vector start, Vector end, handle ignore)` | Given 2 points and an entity to ignore, returns fraction along line that only hits world.
+`float TraceLinePlayersIncluded(Vector start, Vector end, handle ignore)` | Given 2 points and entity to ignore, returns fraction along line that hits world, models, players and NPCs. {{Note| Blocking entities are not limited to [player][vdc:Player], almost everything will block it.}}
+`string UniqueString(string suffix = "")` | Generate a string guaranteed to be unique across the life of the script VM, with an optional root string. Useful for adding data to tables when not sure what keys are already in use in that table. Equivalent to `DoUniqueString(suffix)`.
+`string DoUniqueString(string suffix)` | Generate a string guaranteed to be unique across the life of the script VM, with an optional root string. Useful for adding data to tables when not sure what keys are already in use in that table.
+`void __ReplaceClosures(function script, table scope)` | Internal function called in `script_reload_` server commands.
 
 
 [vdc:Keyvalue]: https://developer.valvesoftware.com/wiki/Keyvalue "VDC: Keyvalue"
