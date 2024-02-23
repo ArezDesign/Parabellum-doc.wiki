@@ -21,13 +21,13 @@ These are simply global variables, namely table slots in the root table. They ca
 
 ### Team Index
 
-Instance |Type |Value
--- | -- | --
-`TEAM_INVALID` | integer | -1
-`TEAM_UNASSIGNED` | integer | 0
-`TEAM_SPECTATOR` | integer | 1
-`TEAM_TERRORIST` | integer | 2
-`TEAM_CT` | integer | 3
+Name | Value
+-- | --
+`TEAM_INVALID` | -1
+`TEAM_UNASSIGNED` | 0
+`TEAM_SPECTATOR` | 1
+`TEAM_TERRORIST` | 2
+`TEAM_CT` | 3
 
 ## Classes
 
