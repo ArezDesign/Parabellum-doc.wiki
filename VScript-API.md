@@ -7,6 +7,7 @@ Name | Description
 [Entities](#CEntities) | Provides access to spawned entities in the server.
 [Convars](#Convars) | Provides an interface for getting and setting convars on the server.
 [GameEvents](#CGameEvents) | Operate subscriptions to game events.
+[NetProps](#CNetPropManager) | (Legacy) Used to get/set entity network fields.
 SessionVars | Allows to store session-specific variables and settings, persisting throughout level changes until the process is terminated.<br><br>Supports primitive basic types (int, float, string, null, bool, table), [Vector](#Vector), [Vector2D](#Vector2D), [Vector4D](#Vector4D), [Quaternion](#Quaternion), [VMatrix](#VMatrix).
 
 These are simply global variables, namely table slots in the root table. They can be changed at will, for example `::PI = 3`.
@@ -126,15 +127,15 @@ Signature | Description
 `bool ValidateScriptScope()` | Ensure that an entity's script scope has been created.
 `void ApplyAbsVelocityImpulse(Vector impulse)` | Apply a Velocity Impulse as a world space impulse vector.
 `void ApplyLocalAngularVelocityImpulse(Vector impulse)` | Apply an Angular Velocity Impulse in entity local space. The direction of the input vector is the rotation axis, and the length is the magnitude of the impulse.
-`bool HasDataProp(string name)` | 
-`any GetDataProp(string name)` | 
-`void SetDataProp(string name, any value)` | 
-`bool HasSendProp(string name)` | 
-`any GetSendProp(string name)` | 
-`void SetSendProp(string name, any value)` | 
-`any GetSendPropArray(string name, int element)` | 
-`void SetSendPropArray(string name, int element, any value)` | 
-`table\|null GetTable(string name)` | 
+`bool HasDataProp(string name)` | WIP
+`any GetDataProp(string name)` | WIP
+`void SetDataProp(string name, any value)` | WIP
+`bool HasSendProp(string name)` | WIP
+`any GetSendProp(string name)` | WIP
+`void SetSendProp(string name, any value)` | WIP
+`any GetSendPropArray(string name, int element)` | WIP
+`void SetSendPropArray(string name, int element, any value)` | WIP
+`table\|null GetTable(string name)` | WIP
 
 #### Hooks
 If one of these functions are declared in an Entity Script, the entity will run this function automatically in the appropriate situation. 
@@ -749,6 +750,12 @@ Signature | Description
 `string UniqueString(string suffix = "")` | Generate a string guaranteed to be unique across the life of the script VM, with an optional root string. Useful for adding data to tables when not sure what keys are already in use in that table. Equivalent to `DoUniqueString(suffix)`.
 `string DoUniqueString(string suffix)` | Generate a string guaranteed to be unique across the life of the script VM, with an optional root string. Useful for adding data to tables when not sure what keys are already in use in that table.
 `void __ReplaceClosures(function script, table scope)` | Internal function called in `script_reload_` server commands.
+`handle GameRules()` | Retrieve gamerules proxy entity
+`handle PlayerResource()` | Retrieve player resource entity
+`handle Ent()` | Retrieve entity from index
+`handle GetPlayerFromUserID()` | Retrieve player from user id
+`handle CreateBot(int team)` | Spawn a bot
+`bool IsLookingTowards(Vector src, QAngle dir, Vector dst, float cosTolerance)` | Return true if our view direction is pointing at the given target, within the cosine of the angular tolerance.
 
 
 [vdc:Keyvalue]: https://developer.valvesoftware.com/wiki/Keyvalue "VDC: Keyvalue"
