@@ -559,8 +559,8 @@ Has overloaded operations for the following:
 * `Vector + Vector`
 * `- Vector`
 * `clone Vector`
-* `Vector[0 \| 1 \| 2]`
-* `Vector['x' \| 'y' \| 'z']`
+* `Vector[0 | 1 | 2]`
+* `Vector['x' | 'y' | 'z']`
 * `foreach(idx,val in Vector)`
 
 #### Methods
