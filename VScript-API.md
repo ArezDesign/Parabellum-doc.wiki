@@ -19,6 +19,16 @@ Instance |Type |Value
 
 These are simply global variables, namely table slots in the root table. They can be changed at will, for example `::PI = 3`.
 
+### Team Index
+
+Instance |Type |Value
+-- | -- | --
+`TEAM_INVALID` | integer | -1
+`TEAM_UNASSIGNED` | integer | 0
+`TEAM_SPECTATOR` | integer | 1
+`TEAM_TERRORIST` | integer | 2
+`TEAM_CT` | integer | 3
+
 ## Classes
 
 ### CBaseEntity
@@ -506,12 +516,7 @@ Function | Signature | Description
 `printl` | `void printl(string message)` | Prints the given message to the developer console with newline. Equivalent to `print(message + "\n")`
 `ScriptPrintMessageCenterAll` | `void ScriptPrintMessageCenterAll(string message)` | Prints an alert message in the center of the screen to all players.
 `ScriptPrintMessageCenterAllWithParams` | `void ScriptPrintMessageCenterAllWithParams(string message, string param1, string param2, string param3)` | Prints an alert message in the center print method to all players. Needs to pass token/message.
-`ScriptPrintMessageCenterTeam` | `void ScriptPrintMessageCenterTeam(int, string)` | Prints an alert message in the center of the screen to the specified team.
-* 0 : None
-* 1 : Spectators
-* 2 : Terrorists
-* 3 : Counter-Terrorists
-{{Warning|Game crashes for other team numbers!}}
+`ScriptPrintMessageCenterTeam` | `void ScriptPrintMessageCenterTeam(int, string)` | Prints an alert message in the center of the screen to the specified [team](#Team Index).
 `ScriptPrintMessageChatAll` | `void ScriptPrintMessageChatAll(string message)` | Prints a message in chat to all players.
 `ScriptPrintMessageChatTeam` | `void ScriptPrintMessageChatTeam(int team, string message)` | Prints a message in chat to the specified team.
 {{Warning|Game crashes for other team numbers than the above!}}
