@@ -327,7 +327,7 @@ Function | Signature | Description
 `FindByClassname` | `handle FindByClassname(handle previous, string classname)` | Find entities by the value of their `classname` keyvalue.
 `FindByClassnameNearest` | `handle FindByClassnameNearest(string class, Vector origin, float radius)` | Find the entity by the value of its `classname` keyvalue nearest to the specified `origin`.
 `FindByClassnameWithin` | `handle FindByClassnameWithin(handle previous, string classname, Vector origin, float radius)` | Find entities by the value of their `classname` keyvalue within a `radius` around an `origin`.
-`FindByModel` | `handle FindByModel(handle previous, string modelname)` | Find entities by the value of their `model` keyvalue. {{tip|Useful to distinguish between entities with an identical classname keyvalue, for example {{ent|weapon_mp7}} and {{ent|weapon_mp5sd}}, see [[:Category:Counter-Strike: Global Offensive Weapons#Manipulating Weapons|Category: CS:GO Weapons]].}}
+`FindByModel` | `handle FindByModel(handle previous, string modelname)` | Find entities by the value of their `model` keyvalue. {{tip|Useful to distinguish between entities with an identical classname keyvalue, for example {{ent|weapon_mp7}} and {{ent|weapon_mp5sd}}, see [Category: CS:GO Weapons][vdc:Manipulating_Weapons].}}
 `FindByName` | `handle FindByName(handle previous, string targetname)` | Find entities by the value of their [`targetname`][vdc:Targetname] keyvalue.
 `FindByNameNearest` | `handle FindByNameNearest(string targetname, Vector origin, float radius)` | Find entities by the value of their `targetname` keyvalue nearest to a point.
 `FindByNameWithin` | `handle FindByNameWithin(handle previous, string targetname, Vector origin, float radius)` | Find entities by the value of their `targetname` keyvalue within a radius.
@@ -549,7 +549,7 @@ Function | Signature | Description
 `ScriptCoopMissionSpawnFirstEnemies` | `void ScriptCoopMissionSpawnFirstEnemies(int)` | Spawns the first wave of enemies in coop.
 `ScriptCoopMissionSpawnNextWave` | `void ScriptCoopMissionSpawnNextWave(int)` | Tells the next wave of enemies to spawn in coop.  Also respawns player.
 `ScriptCoopResetRoundStartTime` | `void ScriptCoopResetRoundStartTime()` | Resets the round time and starts the mission.
-`ScriptCoopSetBotQuotaAndRefreshSpawns` | `void ScriptCoopSetBotQuotaAndRefreshSpawns(int)` | Sets the [[bot quota]] considering the # of players connected and refreshes the spawns.
+`ScriptCoopSetBotQuotaAndRefreshSpawns` | `void ScriptCoopSetBotQuotaAndRefreshSpawns(int)` | Sets the [bot quota][vdc:bot_quota] considering the # of players connected and refreshes the spawns.
 `ScriptCoopExtendRoundDurationTime` | `void ScriptCoopExtendRoundDurationTime(float)` | Extends the round time after checkpoint during the mission.
 `ScriptCoopToggleEntityOutlineHighlights` | `void ScriptCoopToggleEntityOutlineHighlights(bool)` | Highlights all dropped weapons for players, or removes all highlights.
 `ScriptMissionResetDangerZones` | `void ScriptMissionResetDangerZones()` | Resets all danger zone entities.
@@ -594,8 +594,8 @@ Function | Signature | Description
 Function | Signature | Description
 -- | -- | --
 `Assert` | `void Assert(exp, string message = null)` | Throws an exception if exp equates to false, optionally with message.
-`CreateProp` | `handle CreateProp(string classname, Vector origin, string model, int animation)` | Create a prop with the specified class and model. Both [[prop_physics]], [[prop_dynamic]] as well as some other entity classes with models work. Does not precache the model.
-`CreateSceneEntity` | `CSceneEntity CreateSceneEntity(string scene)` | Create a scene entity to play the specified scene [[VCD|.vcd file]].
+`CreateProp` | `handle CreateProp(string classname, Vector origin, string model, int animation)` | Create a prop with the specified class and model. Both [prop_physics][vdc:Prop_physics], [prop_dynamic][vdc:Prop_physics] as well as some other entity classes with models work. Does not precache the model.
+`CreateSceneEntity` | `CSceneEntity CreateSceneEntity(string scene)` | Create a scene entity to play the specified scene [.vcd file][vdc:VCD].
 `DispatchParticleEffect` | `void DispatchParticleEffect(string particle, Vector position, Vector orientation)` | Dispatches a one-off particle system. See [List of CS:GO Particles][vdc:List of CS:GO Particles]. Does not work if the particle is not precached.{{how}} {{note|Looped animations will stay until the round is reset.}}
 `DoIncludeScript` | `bool DoIncludeScript(string filename, table scope)` | Execute the script file `"csgo/scripts/vscripts/" + filename` in the scope of `scope`. The extension `.nut` can be omitted. Returns true if the script was found and executed, otherwise false.
 `IncludeScript` | `bool IncludeScript(string filename, table scope = null)` | Execute the script file `"csgo/scripts/vscripts/" + filename` in the scope of `scope`, `this` by default. The extension `.nut` can be omitted. Returns true if the script was found and executed, otherwise false.
@@ -613,14 +613,14 @@ Function | Signature | Description
 `RetrieveNativeSignature` | `void RetrieveNativeSignature(string nativeFunction)` | 
 `ScriptGetGameMode` | `int ScriptGetGameMode()` | Gets the current [game mode][vdc:Game_mode].
 `ScriptGetGameType` | `int ScriptGetGameType()` | Gets the current [game type][vdc:Game_type].
-`ScriptGetRoundsPlayed` | `int ScriptGetRoundsPlayed()` | Get the number of rounds that any team has won so far. {{Warning | Drawn rounds are not counted, except they were ended using a [[game_round_end]] entity.}}
+`ScriptGetRoundsPlayed` | `int ScriptGetRoundsPlayed()` | Get the number of rounds that any team has won so far. {{Warning | Drawn rounds are not counted, except they were ended using a [game_round_end][vdc:Game_round_end] entity.}}
 `ScriptIsLocalPlayerUsingController` | `bool ScriptIsLocalPlayerUsingController()` | Returns whether the player is playing with a controller or not.
 `ScriptIsWarmupPeriod` | `bool ScriptIsWarmupPeriod()` | Is it warmup or not.
 `SendToConsole` | `void SendToConsole(string command)` | Send a string to the console as a client command. The command is executed through the local player or listen server host. If no player is found, this function will only print the developer message `Cannot execute "<command>", no player` in the console.
 `SendToConsoleServer` | `void SendToConsoleServer(string command)` | Send a string that gets executed on the server as a ServerCommand using [whitelistcmd][vdc:Whitelistcmd]. Commands or ConVars that are not whitelisted are not executed or changed.
 `Time` | `float Time()` | Get the current server time in seconds.
 `TraceLine` | `float TraceLine(Vector start, Vector end, handle ignore)` | Given 2 points and an entity to ignore, returns fraction along line that only hits world.
-`TraceLinePlayersIncluded` | `float TraceLinePlayersIncluded(Vector start, Vector end, handle ignore)` | Given 2 points and entity to ignore, returns fraction along line that hits world, models, players and NPCs. {{Note| Blocking entities are not limited to [[player]], almost everything will block it.}}
+`TraceLinePlayersIncluded` | `float TraceLinePlayersIncluded(Vector start, Vector end, handle ignore)` | Given 2 points and entity to ignore, returns fraction along line that hits world, models, players and NPCs. {{Note| Blocking entities are not limited to [player][vdc:Player], almost everything will block it.}}
 `UniqueString` | `string UniqueString(string suffix = "")` | Generate a string guaranteed to be unique across the life of the script VM, with an optional root string. Useful for adding data to tables when not sure what keys are already in use in that table. Equivalent to `DoUniqueString(suffix)`.
 `DoUniqueString` | `string DoUniqueString(string suffix)` | Generate a string guaranteed to be unique across the life of the script VM, with an optional root string. Useful for adding data to tables when not sure what keys are already in use in that table.
 `__ReplaceClosures` | `void __ReplaceClosures(function script, table scope)` | Internal function called in `script_reload_` server commands.
@@ -628,21 +628,28 @@ Function | Signature | Description
 
 [vdc:Keyvalue]: https://developer.valvesoftware.com/wiki/Keyvalue "VDC: Keyvalue"
 [vdc:I/O]: https://developer.valvesoftware.com/wiki/I/O "VDC: I/O"
-[vdc:Angles]: https://developer.valvesoftware.com/wiki/Angles "VDC: Angles"
-[vdc:Classname]: https://developer.valvesoftware.com/wiki/Classname "VDC: Classname"
-[vdc:Health]: https://developer.valvesoftware.com/wiki/Health "VDC: Health"
+[vdc:Angles]: https://developer.valvesoftware.com/wiki/Angles "VDC: angles"
+[vdc:Classname]: https://developer.valvesoftware.com/wiki/Classname "VDC: classname"
+[vdc:Health]: https://developer.valvesoftware.com/wiki/Health "VDC: health"
+[vdc:Player]: https://developer.valvesoftware.com/wiki/Player "VDC: player"
 [vdc:$keyvalues]: https://developer.valvesoftware.com/wiki/$keyvalues "VDC: $keyvalues"
-[vdc:Targetname]: https://developer.valvesoftware.com/wiki/Targetname "VDC: Targetname"
-[vdc:Env_entity_maker]: https://developer.valvesoftware.com/wiki/Env_entity_maker "VDC: Env_entity_maker"
-[vdc:Point_template]: https://developer.valvesoftware.com/wiki/Point_template "VDC: Point_template"
+[vdc:Targetname]: https://developer.valvesoftware.com/wiki/Targetname "VDC: targetname"
+[vdc:Env_entity_maker]: https://developer.valvesoftware.com/wiki/Env_entity_maker "VDC: env_entity_maker"
+[vdc:Point_template]: https://developer.valvesoftware.com/wiki/Point_template "VDC: point_template"
 [vdc:Entity_index]: https://developer.valvesoftware.com/wiki/Entity_index "VDC: Point_template"
 [vdc:Co-op Strike]: https://developer.valvesoftware.com/wiki/Co-op_Strike "VDC: Co-op Strike"
 [vdc:Game_mode]: https://developer.valvesoftware.com/wiki/Game_mode "VDC: Game mode"
 [vdc:Game_type]: https://developer.valvesoftware.com/wiki/Game_type "VDC: Game type"
-[vdc:Whitelistcmd]: https://developer.valvesoftware.com/wiki/Whitelistcmd "VDC: Whitelistcmd"
+[vdc:Whitelistcmd]: https://developer.valvesoftware.com/wiki/Whitelistcmd "VDC: whitelistcmd"
 [vdc:List of CS:GO Particles]: https://developer.valvesoftware.com/wiki/List_of_CS:GO_Particles "VDC: List of CS:GO Particles"
-[vdc:Item coop coin]: https://developer.valvesoftware.com/wiki/Item_coop_coin "VDC: Item coop coin"
-[vdc:Weapon_c4]: https://developer.valvesoftware.com/wiki/Weapon_c4 "VDC: Weapon_c4"
+[vdc:Manipulating_Weapons]: https://developer.valvesoftware.com/wiki/Category:Counter-Strike:_Global_Offensive_Weapons#Manipulating_Weapons "VDC: Category:Counter-Strike:_Global_Offensive_Weapons#Manipulating_Weapons"
+
+[vdc:Item coop coin]: https://developer.valvesoftware.com/wiki/Item_coop_coin "VDC: item_coop_coin"
+[vdc:Weapon_c4]: https://developer.valvesoftware.com/wiki/Weapon_c4 "VDC: weapon_c4"
+[vdc:Prop_physics]: https://developer.valvesoftware.com/wiki/Prop_physics "VDC: prop_physics"
+[vdc:Game_round_end]: https://developer.valvesoftware.com/wiki/Game_round_end "VDC: Game_round_end"
+[vdc:VCD]: https://developer.valvesoftware.com/wiki/VCD "VDC: VCD"
+[vdc:bot_quota]: https://developer.valvesoftware.com/wiki/Bot_quota "VDC: bot_quota"
 
 [wiki:Cross product]: http://en.wikipedia.org/wiki/Cross_product
 [wiki:Dot product]: http://en.wikipedia.org/wiki/Dot_product
