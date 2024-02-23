@@ -567,7 +567,7 @@ Signature | Description
 
 
 ### Vector
-Squirrel equivalent of the js Vector class.
+Squirrel equivalent of the cpp Vector class.
 
 Three-dimensional vector.
 
@@ -583,7 +583,7 @@ Has overloaded operations for the following:
 #### Methods
 Signature | Description
 -- | --
-`constructor(float x = 0, float y = 0, float z = 0)` | Creates a new vector with the specified Cartesian coordiantes.
+`constructor(float x = 0, float y = 0, float z = 0)` | Creates a new vector with the specified Cartesian coordinates.
 `bool IsValid()` | Checks if the vector's components (x, y, z) are all valid floating-point numbers, not infinite or NaN (Not a Number).
 `bool IsZero()` | Checks if a vector's components (x, y, z) are all equal to zero.
 `float Cross(Vector factor)` | The [vector product][wiki:Cross product] of two vectors. Returns a vector orthogonal to the input vectors.
@@ -597,6 +597,7 @@ Signature | Description
 `Vector Normalized()` | Returns a normalized copy of the vector.
 `string ToKVString()` | Returns a string without separations commas.
 `Vector2D ToVector2D()` | Returns a new Vector2D out of vector's x, y coordinates.
+`array ToArray()` | Returns a new array[3].
 
 #### Members
 Name | Description
@@ -604,6 +605,169 @@ Name | Description
 `float x` | Cartesian X axis.
 `float y` | Cartesian Y axis.
 `float z` | Cartesian Z axis.
+
+
+### Vector4D
+Squirrel equivalent of the cpp Vector4D class.
+
+Four-dimensional vector.
+
+Has overloaded operations for the following:
+* `Vector4D + Vector4D`
+* `Vector4D - Vector4D`
+* `Vector4D * Vector4D`
+* `Vector4D / Vector4D`
+* `Vector4D * number`
+* `Vector4D / number`
+* `- Vector4D`
+* `clone Vector4D`
+* `Vector4D[0 | 1 | 2 | 3]`
+* `Vector4D['x' | 'y' | 'z' | 'w']`
+* `foreach(idx,val in Vector4D)`
+
+#### Methods
+Signature | Description
+-- | --
+`constructor(float x = 0, float y = 0, float z = 0, float w = 0)` | Creates a new vector with the specified coordinates.
+`bool IsValid()` | Checks if the vector's components (x, y, z) are all valid floating-point numbers, not infinite or NaN (Not a Number).
+`bool IsZero()` | Checks if a vector's components (x, y, z) are all equal to zero.
+`Vector4D Negate()` | Inverts the direction of the vector, changing its components to their respective negatives.
+`Vector4D Normalized()` | Returns a normalized copy of the vector.
+`float Length()` | Length of the vector.
+`float LengthSqr()` | Length of the vector squared. Cheaper than the above method.
+`float Dot(Vector4D factor)` | The [scalar product][wiki:Dot product] of two Vector4D.
+`float Norm()` | Normalises the vector, returns the vector length.
+`Vector ToVector3D()` | Returns a new Vector out of vector's x, y, z coordinates.
+`Vector2D ToVector2D()` | Returns a new Vector2D out of vector's x, y coordinates.
+`string ToKVString()` | Returns a string without separations commas.
+`array ToArray()` | Returns a new array[4].
+
+#### Members
+Name | Description
+-- | --
+`float x` | X axis.
+`float y` | Y axis.
+`float z` | Z axis.
+`float w` | W axis.
+
+
+### QAngle
+Squirrel equivalent of the cpp QAngle class.
+
+Represents pitch, yaw, and roll angles.
+
+Has overloaded operations for the following:
+* `QAngle + QAngle`
+* `QAngle - QAngle`
+* `QAngle * number`
+* `QAngle / number`
+* `- QAngle`
+* `clone QAngle`
+* `QAngle[0 | 1 | 2]`
+* `QAngle['x' | 'y' | 'z']`
+* `foreach(idx,val in QAngle)`
+
+#### Methods
+Signature | Description
+-- | --
+`constructor(float x = 0, float y = 0, float z = 0)` | Creates a new QAngle with the specified angles.
+`bool IsValid()` | Checks if the components (x, y, z) are all valid floating-point numbers, not infinite or NaN (Not a Number).
+`float Pitch()` | Returns the pitch angle in degrees.
+`float Roll()` | Returns the roll angle in degrees.
+`float Yaw()` | Returns the yaw angle in degrees.
+`Vector Forward()` | Returns the forward Vector of the angles.
+`Vector Left()` | Returns the left Vector of the angles.
+`Vector Up()` | Returns the up Vector of the angles.
+`Quaternion ToQuat()` | Returns a Quaternion representation.
+`string ToKVString()` | Returns a string without separations commas.
+`array ToArray()` | Returns a new array[3].
+
+#### Members
+Name | Description
+-- | --
+`float x` | Pitch in degrees.
+`float y` | Roll in degrees.
+`float z` | Yaw in degrees.
+
+
+### Quaternion
+Squirrel equivalent of the cpp Quaternion class.
+
+Represents rotations and orientations in 3D space.
+
+Has overloaded operations for the following:
+* `Quaternion + Quaternion`
+* `Quaternion - Quaternion`
+* `Quaternion * Quaternion`
+* `Quaternion / Quaternion`
+* `Quaternion * number`
+* `Quaternion / number`
+* `clone Quaternion`
+* `Quaternion[0 | 1 | 2 | 3]`
+* `Quaternion['x' | 'y' | 'z' | 'w']`
+* `foreach(idx,val in Quaternion)`
+
+#### Methods
+Signature | Description
+-- | --
+`constructor(float x = 0, float y = 0, float z = 0, float w = 0)` | Creates a new Quaternion with the specified values.
+`bool IsValid()` | Checks if the components are all valid floating-point numbers, not infinite or NaN (Not a Number).
+`bool Invert()` | Returns an inverted copy of the Quaternion.
+`float Norm()` | Normalises the Quaternion, returns its length.
+`Quaternion Normalized()` | Returns a normalized copy of the Quaternion.
+`float Dot(Quaternion factor)` | The [scalar product][wiki:Dot product] of two Quaternion.
+`QAngle ToQAngle()` | Returns a QAngle.
+`string ToKVString()` | Returns a string without separations commas.
+`array ToArray()` | Returns a new array[4].
+
+#### Members
+Name | Description
+-- | --
+`float x` | X axis.
+`float y` | Y axis.
+`float z` | Z axis.
+`float w` | W axis.
+
+
+### VMatrix
+Squirrel equivalent of the cpp VMatrix class.
+
+4x4 transformation matrix for representing rotations, translations, and scaling.
+
+Has overloaded operations for the following:
+* `VMatrix + VMatrix`
+* `VMatrix - VMatrix`
+* `VMatrix * VMatrix`
+* `VMatrix / VMatrix`
+* `VMatrix * number`
+* `VMatrix / number`
+* `- VMatrix`
+* `clone VMatrix`
+* `VMatrix[0-15]`
+* `foreach(idx,val in VMatrix)`
+
+#### Methods
+Signature | Description
+-- | --
+`constructor(float v1 = 0, float v2 = 0, ..., float v16 = 0)` | Creates a new matrix with the specified values.
+`bool IsValid()` | Checks if the components are all valid floating-point numbers, not infinite or NaN (Not a Number).
+`float Get(int i, int j)` | 
+`void Set(int i, int j, float value)` | 
+`Vector GetForward()` | Returns the forward component of the matrix.
+`Vector GetLeft()` | Returns the left component of the matrix.
+`Vector GetUp()` | Returns the up component of the matrix.
+`Vector GetTranslation()` | Returns the translation component of the matrix.
+`void SetForward(Vector forward)` | Sets the forward component of the matrix.
+`void SetLeft(Vector left)` | Sets the left component of the matrix.
+`void SetUp(Vector up)` | Sets the up component of the matrix.
+`void SetTranslation(Vector translation)` | Sets the translation component of the matrix.
+`void Negate()` | 
+`void Norm()` | 
+`VMatrix Normalized()` | 
+`bool InverseGeneral()` | Inverts the matrix if possible, returning true if successful.
+`float Dot(VMatrix factor)` | The [scalar product][wiki:Dot product] of two matrices.
+`array ToArray()` | Returns a new array[16].
+`array[4] To4DArray()` | Returns a new four-dimensional array out of matrix values.
 
 
 ## Global functions
