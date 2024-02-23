@@ -14,53 +14,8 @@ Name | Description
 [NetProps](#CNetPropManager) | (Legacy) Used to get/set entity network fields.
 SessionVars | Allows to store session-specific variables and settings, persisting throughout level changes until the process is terminated.<br><br>Supports primitive basic types (int, float, string, null, bool, table), [Vector](#Vector), [Vector2D](#Vector2D), [Vector4D](#Vector4D), [Quaternion](#Quaternion), [VMatrix](#VMatrix).
 
-These are simply global variables, namely table slots in the root table. They can be changed at will, for example `::PI = 3`.
-
-### Math
-Name | Value
--- | --
-`PI` | 3.14159
-`PI2` | 6.2831855
-`E` | 2.71828
-`LN10` | 2.30259
-`LN2` | 0.693147
-`LOG10E` | 0.434294
-`LOG2E` | 1.4427
-`SQRT1_2` | 0.707107
-`SQRT2` | 1.41421
-`FLT_EPSILON` | 1.19209e-07
-`DEG2RAD` | 57.2958
-`RAD2DEG` | 0.0174533
-`MIN_COORD_FLOAT` | -16384
-`MAX_COORD_FLOAT` | 16384
-`MAX_TRACE_LENGTH` | 56755.8
-
-### Limits
-Name | Value
--- | --
-`RAND_MAX` | 32767
-`FLT_MIN` | 1.17549e-38
-`FLT_MAX` | 3.40282e+38
-`FLT_LOWEST` | -3.40282e+38
-`INT_MIN` | -2147483648
-`INT_MAX` | 2147483647
-
-### Team Types
-Name | Value
--- | --
-`TEAM_INVALID` | -1
-`TEAM_UNASSIGNED` | 0
-`TEAM_SPECTATOR` | 1
-`TEAM_TERRORIST` | 2
-`TEAM_CT` | 3
-
-### Internal
-Name |Value
--- | --
-`_charsize_` | 1
-`_floatsize_` | 4
-`_intsize_` | 4
-`_version_` | "Squirrel 2.2.3 stable"
+## Constants
+See [VScript-API-Constants].
 
 ## Classes
 
