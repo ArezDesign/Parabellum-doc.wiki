@@ -891,8 +891,8 @@ Signature | Description
 -- | --
 `handle GameRules()` | Retrieve gamerules proxy entity
 `handle PlayerResource()` | Retrieve player resource entity
-`handle Ent()` | Retrieve entity from index
-`handle GetPlayerFromUserID()` | Retrieve player from user id
+`handle Ent(int entindex)` | Retrieve entity from index
+`handle GetPlayerFromUserID(int userid)` | Retrieve player from user id
 `handle CreateBot(int team)` | Spawn a bot
 `bool IsLookingTowards(Vector src, QAngle dir, Vector dst, float cosTolerance)` | Return true if our view direction is pointing at the given target, within the cosine of the angular tolerance.
 
