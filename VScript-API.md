@@ -924,8 +924,8 @@ Signature | Description
 -- | --
 `void close()` | 
 `bool eof()` | 
-`string readn(string type, any value, bool term = false)` | 
-`int writen()` | 
+`any readn(string type)` | 
+`int writen(string type, any value, bool term = false)` | 
 `string readl()` | 
 `int writel(string value)` | 
 `void flush()` | 
