@@ -901,6 +901,39 @@ Signature | Description
 -- | --
 `any find(any value)` | Performs a linear search for the value in the array. Returns the index of the value if it was found null otherwise.
 
+## File IO
+
+### File
+#### Static methods
+Signature | Description
+-- | --
+`bool exists(string name, string pathid = null)` | 
+`FileHandle open(string name, string mode, string pathid = null)` | 
+`bool rename(string oldname, string newname, string pathid = null)` | 
+`void delete(string name, string pathid = null)` | 
+`string read(string name, string pathid = null)` | 
+`int write(string name, string contents, string pathid = null)` | 
+`bool isdir(string name, string pathid = null)` | 
+`void newdir(string name, string pathid = null)` | 
+`int time(string name, string pathid = null)` | 
+`int size(string name, string pathid = null)` | 
+
+### FileHandle
+#### Methods
+Signature | Description
+-- | --
+`void close()` | 
+`bool eof()` | 
+`string readn(string type, any value, bool term = false)` | 
+`int writen()` | 
+`string readl()` | 
+`int writel(string value)` | 
+`void flush()` | 
+`int tell()` | 
+`void seek(int pos, ESeekType type)` | 
+`int size()` | 
+`skip(int bytes)` | 
+
 [vdc:Keyvalue]: https://developer.valvesoftware.com/wiki/Keyvalue "VDC: Keyvalue"
 [vdc:I/O]: https://developer.valvesoftware.com/wiki/I/O "VDC: I/O"
 [vdc:Angles]: https://developer.valvesoftware.com/wiki/Angles "VDC: angles"
