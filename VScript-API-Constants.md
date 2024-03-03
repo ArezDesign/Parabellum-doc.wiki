@@ -1,6 +1,6 @@
 These are simply global variables, namely table slots in the root table. They can be changed at will, for example `::PI = 3`.
 
-### Math
+### Math Constants
 Name | Value
 -- | --
 `PI` | 3.14159
@@ -30,8 +30,8 @@ Name | Value
 `INT_MIN` | -2147483648
 `INT_MAX` | 2147483647
 
-### ESurfaceFlags
-Name | Value
+### Flags `ESurfaceFlags`
+Name | Description
 -- | --
 `SURF_LIGHT` | 
 `SURF_SKY2D` | 
@@ -52,8 +52,8 @@ Name | Value
 `SURF_HITBOX` | 
 
 
-### EContentsFlags
-Name | Value
+### Flags `EContentsFlags`
+Name | Description
 -- | --
 `CONTENTS_EMPTY` | 
 `CONTENTS_SOLID` | 
@@ -89,8 +89,8 @@ Name | Value
 `CONTENTS_HITBOX` | 
 
 
-### EContentsMaskFlags
-Name | Value
+### Flags `EContentsMaskFlags`
+Name | Description
 -- | --
 `MASK_ALL` | -1
 `MASK_SOLID` | 
@@ -118,8 +118,8 @@ Name | Value
 `MASK_DEADSOLID` | 
 
 
-### ETraceType
-Name | Value
+### Enum `ETraceType`
+Name | Description
 -- | --
 `TRACE_EVERYTHING` | 
 `TRACE_WORLD_ONLY` | 
@@ -127,32 +127,44 @@ Name | Value
 `TRACE_EVERYTHING_FILTER_PROPS` | 
 
 
-### EPartitionFlags
-Name | Value
+### Flags `EPartitionFlags`
+Name | Description
 -- | --
-`PARTITION_ENGINE_SOLID_EDICTS` | 
-`PARTITION_ENGINE_TRIGGER_EDICTS` | 
+`PARTITION_ENGINE_SOLID_EDICTS` | Every edict_t that isn't SOLID_TRIGGER or SOLID_NOT (and static props).
+`PARTITION_ENGINE_TRIGGER_EDICTS` | Every edict_t that IS SOLID_TRIGGER.
 `PARTITION_CLIENT_SOLID_EDICTS` | 
-`PARTITION_CLIENT_RESPONSIVE_EDICTS` | 
-`PARTITION_ENGINE_NON_STATIC_EDICTS` | 
+`PARTITION_CLIENT_RESPONSIVE_EDICTS` | These are client-side only objects that respond to being forces, etc.
+`PARTITION_ENGINE_NON_STATIC_EDICTS` | Everything in solid & trigger except the static props, includes SOLID_NOTs.
 `PARTITION_CLIENT_STATIC_PROPS` | 
 `PARTITION_ENGINE_STATIC_PROPS` | 
-`PARTITION_CLIENT_NON_STATIC_EDICTS` | 
-`PARTITION_CLIENT_TRIGGER_ENTITIES` | 
-`PARTITION_CLIENT_IK_ATTACHMENT` | 
+`PARTITION_CLIENT_NON_STATIC_EDICTS` | Everything except the static props.
+`PARTITION_CLIENT_TRIGGER_ENTITIES` | Client side prediction related triggers.
+`PARTITION_CLIENT_IK_ATTACHMENT` | Can be used as an IK attachment.
+`PARTITION_ALL_CLIENT_EDICTS` | Use this to look for all client edicts.
+`PARTITION_CLIENT_GAME_EDICTS` | 
+`PARTITION_SERVER_GAME_EDICTS` | 
 
 
-### Team Types
-Name | Value
+### Enum `ETeamType`
+Name | Description
 -- | --
-`TEAM_INVALID` | -1
-`TEAM_UNASSIGNED` | 0
-`TEAM_SPECTATOR` | 1
-`TEAM_TERRORIST` | 2
-`TEAM_CT` | 3
+`TEAM_INVALID` | 
+`TEAM_UNASSIGNED` | 
+`TEAM_SPECTATOR` | Spectators.
+`TEAM_TERRORIST` | Terrorists.
+`TEAM_CT` | Counter-Terrorists.
 
-### Internal
-Name |Value
+
+### Enum `ESeekType`
+Name | Description
+-- | --
+`SEEK_SET` | Beginning of file.
+`SEEK_CUR` | Current position.
+`SEEK_END` | File end.
+
+
+### Internal Constants
+Name | Value
 -- | --
 `_charsize_` | 1
 `_floatsize_` | 4
