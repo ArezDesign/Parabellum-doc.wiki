@@ -932,7 +932,7 @@ Signature | Description
 `int tell()` | 
 `void seek(int pos, ESeekType type)` | 
 `int size()` | 
-`skip(int bytes)` | 
+`void skip(int bytes)` | 
 
 [vdc:Keyvalue]: https://developer.valvesoftware.com/wiki/Keyvalue "VDC: Keyvalue"
 [vdc:I/O]: https://developer.valvesoftware.com/wiki/I/O "VDC: I/O"
