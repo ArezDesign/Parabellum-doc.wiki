@@ -903,7 +903,7 @@ Signature | Description
 
 ## File IO
 
-### File
+### Class `File`
 #### Static methods
 Signature | Description
 -- | --
@@ -918,7 +918,7 @@ Signature | Description
 `int time(string name, string pathid = null)` | 
 `int size(string name, string pathid = null)` | 
 
-### FileHandle
+### Class `FileHandle`
 #### Methods
 Signature | Description
 -- | --
