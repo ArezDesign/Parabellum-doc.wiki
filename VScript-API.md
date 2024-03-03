@@ -922,7 +922,10 @@ Signature | Description
 #### Methods
 Signature | Description
 -- | --
+`string _tostring()` | 
+`string _typeof()` | 
 `void close()` | 
+`bool bad()` | 
 `bool eof()` | 
 `any readn(string type)` | 
 `int writen(string type, any value, bool term = false)` | 
