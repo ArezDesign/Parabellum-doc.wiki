@@ -896,6 +896,10 @@ Signature | Description
 `handle CreateBot(int team)` | Spawn a bot
 `bool IsLookingTowards(Vector src, QAngle dir, Vector dst, float cosTolerance)` | Return true if our view direction is pointing at the given target, within the cosine of the angular tolerance.
 
+### built-in [array](http://squirrel-lang.org/doc/squirrel2.html#d0e2921)
+Signature | Description
+-- | --
+`any find(any value)` | Performs a linear search for the value in the array. Returns the index of the value if it was found null otherwise.
 
 [vdc:Keyvalue]: https://developer.valvesoftware.com/wiki/Keyvalue "VDC: Keyvalue"
 [vdc:I/O]: https://developer.valvesoftware.com/wiki/I/O "VDC: I/O"
