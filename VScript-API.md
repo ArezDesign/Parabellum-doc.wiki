@@ -913,6 +913,8 @@ Signature | Description
 `void delete(string name, string pathid = null)` | 
 `string read(string name, string pathid = null)` | 
 `int write(string name, string contents, string pathid = null)` | 
+`bool serialize(any value, string name, string pathid = null)` | 
+`any deserialize(string name, string pathid = null)` | 
 `bool isdir(string name, string pathid = null)` | 
 `void newdir(string name, string pathid = null)` | 
 `int time(string name, string pathid = null)` | 
