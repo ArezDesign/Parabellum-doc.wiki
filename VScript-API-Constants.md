@@ -30,6 +30,7 @@ Name | Value
 `INT_MIN` | -2147483648
 `INT_MAX` | 2147483647
 
+
 ### Flags `ESurfaceFlags`
 Name | Description
 -- | --
@@ -153,6 +154,16 @@ Name | Description
 `TEAM_SPECTATOR` | Spectators.
 `TEAM_TERRORIST` | Terrorists.
 `TEAM_CT` | Counter-Terrorists.
+
+
+### Enum `EWeaponSlotType`
+Name | Description
+-- | --
+`WEAPON_SLOT_RIFLE` | 
+`WEAPON_SLOT_PISTOL` | 
+`WEAPON_SLOT_KNIFE` | 
+`WEAPON_SLOT_GRENADES` | 
+`WEAPON_SLOT_C4` | 
 
 
 ### Enum `ESeekType`
