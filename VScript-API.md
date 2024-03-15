@@ -175,6 +175,8 @@ Signature | Description
 `void SetActiveWeapon(handle weapon)` | 
 `handle GetLastWeapon()` | 
 `handle GetWeaponInSlot(EWeaponSlotType slot)` | 
+`void RemoveAllItems()` | 
+`void RemoveAllWeapons()` | 
 
 
 ### CBaseMultiplayerPlayer
