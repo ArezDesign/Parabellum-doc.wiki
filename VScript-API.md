@@ -155,6 +155,8 @@ Signature | Description
 `int GetSecondaryReserveAmmoCount()` | 
 `void SetPrimaryReserveAmmoCount(int amount)` | 
 `void SetSecondaryReserveAmmoCount(int amount)` | 
+`EWeaponSlotType GetSlot()` | 
+`int GetWeight()` | 
 
 
 ### CBasePlayer
@@ -168,7 +170,11 @@ Signature | Description
 ##### Added with Parabellum
 Signature | Description
 -- | --
-`int GetUserId()` | Returns user id of a player.
+`int GetUserID()` | Returns user id of a player.
+`handle GetActiveWeapon()` | 
+`void SetActiveWeapon(handle weapon)` | 
+`handle GetLastWeapon()` | 
+`handle GetWeaponInSlot(EWeaponSlotType slot)` | 
 
 
 ### CBaseMultiplayerPlayer
