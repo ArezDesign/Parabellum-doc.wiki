@@ -143,6 +143,11 @@ Signature | Description
 -- | --
 `bool IsNoclipping()` | Returns true if the player is in noclip mode.
 
+#### Added with Parabellum
+Signature | Description
+-- | --
+`int GetUserId()` | Returns user id of a player.
+
 
 ### CBaseMultiplayerPlayer
 Extends [CBasePlayer](#CBasePlayer)
