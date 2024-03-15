@@ -135,6 +135,28 @@ Signature | Description
 `handle GetSceneByIndex(int index)` | Returns the instance of the scene entity at the specified index.
 
 
+### CBaseCombatWeapon
+Extends [CBaseFlex](#CBaseFlex)
+
+#### Methods
+Signature | Description
+-- | --
+`int GetMaxClip1()` | 
+`int GetMaxClip2()` | 
+`int GetDefaultClip1()` | 
+`int GetDefaultClip2()` | 
+`int GetPrimaryReserveAmmoMax()` | 
+`int GetSecondaryReserveAmmoMax()` | 
+`int GetClip1()` | 
+`int GetClip2()` | 
+`void SetClip1(int amount)` | 
+`void SetClip2(int amount)` | 
+`int GetPrimaryReserveAmmoCount()` | 
+`int GetSecondaryReserveAmmoCount()` | 
+`void SetPrimaryReserveAmmoCount(int amount)` | 
+`void SetSecondaryReserveAmmoCount(int amount)` | 
+
+
 ### CBasePlayer
 Extends [CBaseAnimating](#CBaseAnimating)
 
