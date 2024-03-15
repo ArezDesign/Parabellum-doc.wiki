@@ -6,7 +6,7 @@ Name | Description
 -- | --
 [Entities](#CEntities) | Provides access to spawned entities in the server.
 
-#### Added with Parabellum
+##### Added with Parabellum
 Name | Description
 -- | --
 [Convars](#Convars) | Provides an interface for getting and setting convars on the server.
@@ -85,7 +85,7 @@ Signature | Description
 `void StopSound(string soundname)` | Stops a sound on this entity.
 `bool ValidateScriptScope()` | Ensure that an entity's script scope has been created.
 
-#### Added with Parabellum
+##### Added with Parabellum
 Signature | Description
 -- | --
 `void ApplyAbsVelocityImpulse(Vector impulse)` | Apply a Velocity Impulse as a world space impulse vector.
@@ -143,7 +143,7 @@ Signature | Description
 -- | --
 `bool IsNoclipping()` | Returns true if the player is in noclip mode.
 
-#### Added with Parabellum
+##### Added with Parabellum
 Signature | Description
 -- | --
 `int GetUserId()` | Returns user id of a player.
@@ -819,7 +819,7 @@ Signature | Description
 `void srand(float seed)` | Sets the starting point for generating a series of pseudorandom integers.
 `float tan(float x)` | Returns the tangent of `x`.
 
-#### Added with Parabellum
+##### Added with Parabellum
 Signature | Description
 -- | --
 `number min(number x)` | Returns the smaller of the given values.
@@ -891,7 +891,7 @@ Signature | Description
 `string DoUniqueString(string suffix)` | Generate a string guaranteed to be unique across the life of the script VM, with an optional root string. Useful for adding data to tables when not sure what keys are already in use in that table.
 `void __ReplaceClosures(function script, table scope)` | Internal function called in `script_reload_` server commands.
 
-#### Added with Parabellum
+##### Added with Parabellum
 Signature | Description
 -- | --
 `handle GameRules()` | Retrieve gamerules proxy entity
