@@ -171,6 +171,8 @@ Signature | Description
 Signature | Description
 -- | --
 `int GetUserID()` | Returns user id of a player.
+`int GetArmorValue()` | 
+`void SetArmorValue(int value)` | 
 `handle GetActiveWeapon()` | 
 `void SetActiveWeapon(handle weapon)` | 
 `handle GetLastWeapon()` | 
