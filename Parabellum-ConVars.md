@@ -20,6 +20,14 @@ panorama_debugger_saved_ypos |
 panorama_debugger_saved_width | 
 panorama_debugger_saved_height | 
 panorama_debugger_saved_scale | 
+pb_watch_debug | 
+pb_watch_base_clr | 
+pb_watch_warning_clr | 
+pb_watch_time_clr | 
+pb_watch_health_clr | 
+pb_watch_energy_clr | 
+pb_watch_armor_clr | 
+pb_watch_helmet_clr | 
 
 ### LUX
 Name | Description
