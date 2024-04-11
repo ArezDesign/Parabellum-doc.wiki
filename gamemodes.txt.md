@@ -1,3 +1,39 @@
+## Structure
+
+```
+"GameModes.txt"
+{
+  "gameTypes"
+  {
+  
+  }
+
+  "mapgroups"
+  {
+  }
+
+  "maps"
+  {
+  }
+
+  "botDifficulty"
+  {
+  }
+
+ "maptypes"
+  {
+    "de_"
+    {
+      "nameID" "#SFUI_BombMap"
+      "imagename" "icon-overview-bomb"
+    }
+    ...
+  }
+}
+```
+
+## References
+
 `gameMode`
 
 | field                         | optional | desc             |
