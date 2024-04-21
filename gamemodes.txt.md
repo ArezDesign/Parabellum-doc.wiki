@@ -1,3 +1,11 @@
+# gamemodes.txt
+
+> [!NOTE]
+> This file can be found under the /csgo/ folder.
+
+
+`gamemodes.txt` file is a 
+
 ## Structure
 
 ```
@@ -5,7 +13,10 @@
 {
   "gameTypes"
   {
-  
+    "classic"
+    {
+      
+    }
   }
 
   "mapgroups"
@@ -34,7 +45,8 @@
 
 ## References
 
-`gameMode`
+<details>
+<summary><code>gameMode</code></summary>
 
 | field                         | optional | desc             |
 |-------------------------------|----------|------------------|
@@ -45,7 +57,7 @@
 | uid                           |          |                  |
 | maxplayers                    |          |                  |
 | ui                            | X        |                  |
-| exec                          |          |                  |
+| exec                          | X        |                  |
 | mapgroupsSP                   |          | Offline mapgroup |
 | mapgroupsMP                   |          | Online mapgroup  |
 | show_rich_presence_map_game   |          |                  |
@@ -54,8 +66,10 @@
 | weaponprogression_ct          |          |                  |
 | weaponprogression_t           |          |                  |
 | showdisclaimer                |          |                  |
+</details>
 
-`mapgroup`
+<details>
+<summary><code>mapgroup</code></summary>
 
 | field           | optional | desc |
 |-----------------|----------|------|
@@ -67,8 +81,10 @@
 | grouptype       |          |      |
 | icon_image_type |          |      |
 | maps            |          |      |
+</details>
 
-`map`
+<details>
+<summary><code>map</code></summary>
 
 | field             | optional | desc |
 |-------------------|----------|------|
@@ -82,8 +98,10 @@
 | ct_arms           | X        |      |
 | ct_models         | X        |      |
 | hostage_models    | X        |      |
+</details>
 
-`botDiffculty`
+<details>
+<summary><code>botDiffculty</code></summary>
 
 | field                 | optional | desc |
 |-----------------------|----------|------|
@@ -91,10 +109,51 @@
 | value                 |          |      |
 | awardProgressDisabled |          |      |
 | convars               |          |      |
+</details>
 
-`maptype`
+<details>
+<summary><code>maptype</code></summary>
 
 | field     | optional | desc |
 |-----------|----------|------|
 | nameID    |          |      |
 | imagename | X        |      |
+</details>
+
+## Guide
+
+### Adding Custom Mode
+
+```json
+"casual"
+{
+  "value"       "0"
+  "nameID"      "#SFUI_GameModeCasual"
+  "descID"      "#SFUI_GameModeCasualDesc"
+  "descID_List" "#SFUI_GameModeCasualDescSPList"
+  "uid"         "1"
+  "maxplayers"  "20"
+
+  "exec"
+  {
+    "exec" "gamemode_casual.cfg"
+  }
+
+  "mapgroupsSP"
+  {
+    "random_classic" "0"
+    "mg_cs_assault"  "18"
+  }
+
+  "mapgroupsMP"
+  {
+    "mg_hostage" "3"
+  }
+}
+```
+
+### Adding Custom Map
+
+...
+
+### Adding Custom Mapgroup
