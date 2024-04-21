@@ -4,7 +4,7 @@
 > This file can be found under the /csgo/ folder.
 
 
-`gamemodes.txt` file is a 
+`gamemodes.txt` file is used to define CS:GO gamemodes.
 
 ## Structure
 
@@ -120,6 +120,32 @@
 | imagename | X        |      |
 </details>
 
+## Assets
+
+> [!NOTE]
+> Maps related assets can be found under the /csgo_pak/materials/panorama/images/map_icons/ folder.
+
+### Map icon
+
+The map icon represents a small icon for the map.
+It should be either in `.svg` or `.png` file format.
+
+`.svg` icons should have a view box size of 32x32px
+
+`.png` icons should have a size of 80x80px
+
+> [!TIP]
+> Both of theses support the alpha channel
+
+### Map preview
+
+The map preview is used [to define]
+It should be made in 2 variants: 360p and 1080p
+
+Both variants should be in `.png` file format.
+- 360p variant should have a size of 640x360px
+- 1080p variant should have a size of 1920x1080px
+
 ## Guide
 
 ### Adding Custom Mode
@@ -154,6 +180,33 @@
 
 ### Adding Custom Map
 
-...
+```json
+"map"
+{
+  "nameID"				"#SFUI_Map_de_lake"
+  "name"					"de_lake"
+  "imagename"				"map-boathouse-overall"
+  "default_game_type"		"1" // GunGame
+  "default_game_mode"		"1" // Bomb
+  "t_arms"				"models/weapons/t_arms_phoenix.mdl"
+  "t_models"
+  {
+    "tm_phoenix"		""
+    "tm_phoenix_variantA"	""
+    "tm_phoenix_variantB"	""
+    "tm_phoenix_variantC"	""
+    "tm_phoenix_variantD"	""
+  }
+  "ct_arms"			"models/weapons/ct_arms_st6.mdl"
+  "ct_models"
+  {
+    "ctm_st6"		""
+    "ctm_st6_variantA"	""
+    "ctm_st6_variantB"	""
+    "ctm_st6_variantC"	""
+    "ctm_st6_variantD"	""
+  }
+}
+```
 
 ### Adding Custom Mapgroup
