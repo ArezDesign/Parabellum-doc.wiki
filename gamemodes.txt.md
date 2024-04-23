@@ -139,7 +139,7 @@ It should be either in `.svg` or `.png` file format.
 
 ### Map preview
 
-The map preview is used [to define]
+The map preview is used in the map loading screen and the map selection menu.
 It should be made in 2 variants: 360p and 1080p
 
 Both variants should be in `.png` file format.
@@ -210,3 +210,21 @@ Both variants should be in `.png` file format.
 ```
 
 ### Adding Custom Mapgroup
+
+```json
+"mg_active"
+{
+  "imagename"  "mapgroup-active"
+  "nameID"				"#SFUI_Mapgroup_active"
+  "tooltipID"				"#SFUI_MapGroup_Tooltip_Desc_Active"
+  "tooltipMaps"			""
+  "name"					"mg_active"
+  "grouptype"				"active"
+  "icon_image_path"		"map_icons/mapgroup_icon_active"
+  "maps"
+  {
+    "de_inferno"	""
+    "de_train"		""
+  }
+}
+```
