@@ -770,7 +770,7 @@ Basic handler for an RBGA set of colors.
 #### Methods
 Signature | Description
 -- | --
-`constructor(int a = 0, float g = 0, float b = 0, float a = 255)` | Creates a new Color with the specified parameters.
+`constructor(int a = 0, int g = 0, int b = 0, int a = 255)` | Creates a new Color with the specified parameters.
 `string ToRGBAString()` | Returns a string without separations commas.
 `string ToRGBString()` | Returns a string without separations commas.
 `array ToArray()` | Returns a new array[4].
