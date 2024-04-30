@@ -762,6 +762,28 @@ Signature | Description
 `array[4] To4DArray()` | Returns a new four-dimensional array out of matrix values.
 
 
+### Color
+Squirrel equivalent of the cpp Color class.
+
+Basic handler for an RBGA set of colors.
+
+#### Methods
+Signature | Description
+-- | --
+`constructor(int a = 0, float g = 0, float b = 0, float a = 255)` | Creates a new Color with the specified parameters.
+`string ToRGBAString()` | Returns a string without separations commas.
+`string ToRGBString()` | Returns a string without separations commas.
+`array ToArray()` | Returns a new array[4].
+
+#### Members
+Name | Description
+-- | --
+`int r` | Red.
+`int g` | Green.
+`int b` | Blue.
+`int a` | Alpha.
+
+
 ## Global functions
 ### Printing and drawing
 
@@ -770,7 +792,13 @@ Signature | Description
 `void DebugDrawBox(vector origin, vector mins, vector maxs, int r, int g, int b, int alpha, float duration)` | Draw a debug overlay box in the specified color for the specified duration with two corners being `origin + mins` and `origin + maxs`. The `alpha` is the fill rate (0-255). Set duration to 0 if drawn every tick.
 `void DebugDrawBoxAngles(Vector origin, Vector mins, Vector maxs, Vector angles, int r, int g, int b, int alpha, float duration)` | Draw a debug overlay box with angles in the specified color for the specified duration with two corners being `origin + mins` and `origin + maxs` + `angles`. The `alpha` is the fill rate (0-255). Set duration to 0 if drawn every tick.
 `void DebugDrawLine(Vector start, Vector end, int r, int g, int b, bool noDepthTest, float duration)` | Draw a debug line between the points `start` and `end` in the specified color for the specified duration. Set duration to 0 if drawn every tick.
-`void Msg(string message)` | Equivalent to `print`
+`void Msg(string fmtstr, ...)` | Equivalent to `print`, supports string formatting
+`void Info(string fmtstr, ...)` | 
+`void Warning(string fmtstr, ...)` | 
+`void Error(string fmtstr, ...)` | 
+`void ColorMsg(Color clr, string fmtstr, ...)` | 
+`void DevMsg(string fmtstr, ...)` | 
+`void DevWarning(string fmtstr, ...)` | 
 `void print(string message)` | Prints the given message to the developer console.
 `void printl(string message)` | Prints the given message to the developer console with newline. Equivalent to `print(message + "\n")`
 `void ScriptPrintMessageCenterAll(string message)` | Prints an alert message in the center of the screen to all players.
