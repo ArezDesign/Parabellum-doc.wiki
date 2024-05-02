@@ -170,6 +170,7 @@ Signature | Description
 ##### Added with Parabellum
 Signature | Description
 -- | --
+`bool IsBot()` | Returns whether is player a bot.
 `int GetUserID()` | Returns user id of a player.
 `int GetArmorValue()` | 
 `void SetArmorValue(int value)` | 
