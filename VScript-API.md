@@ -39,7 +39,7 @@ Signature | Description
 `int entindex()` | Returns the entity index.
 `Vector EyePosition()` | Get vector to the eye position - absolute coordinates.
 `handle FirstMoveChild()` | If in hierarchy, get the first move child.
-`Vector GetAngles()` | Get the entity local angles ([angles|pitch, yaw, roll][vdc:Angles]) as a Vector object.
+`QAngle GetAngles()` | Get the entity local [angles (pitch, yaw, roll)][vdc:Angles] as a QAngle object.
 `Vector GetAngularVelocity()` | Get the local angular velocity - returns a Vector of pitch, yaw, roll.
 `Vector GetBoundingMaxs()` | Get a vector containing max bounds in local space.
 `Vector GetBoundingMaxsOriented()` | Get a vector containing max bounds, centered on object, taking the object's orientation into account.
@@ -88,6 +88,7 @@ Signature | Description
 ##### Added with Parabellum
 Signature | Description
 -- | --
+`QAngle EyeAngles()` | Returns the direction the entity is looking.
 `void ApplyAbsVelocityImpulse(Vector impulse)` | Apply a Velocity Impulse as a world space impulse vector.
 `void ApplyLocalAngularVelocityImpulse(Vector impulse)` | Apply an Angular Velocity Impulse in entity local space. The direction of the input vector is the rotation axis, and the length is the magnitude of the impulse.
 `bool HasDataProp(string name)` | WIP
@@ -172,6 +173,7 @@ Signature | Description
 -- | --
 `bool IsBot()` | Returns whether is player a bot.
 `int GetUserID()` | Returns user id of a player.
+`EInputFlags GetButtonMask()` | Returns a bitfield of currently pressed buttons.
 `int GetArmorValue()` | 
 `void SetArmorValue(int value)` | 
 `handle GetActiveWeapon()` | 
