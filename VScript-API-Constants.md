@@ -31,6 +31,25 @@ Name | Value
 `INT_MAX` | 2147483647
 
 
+### Flags `EInputFlags`
+Name | Description
+-- | --
+`IN_ATTACK` | 
+`IN_JUMP` | 
+`IN_DUCK` | 
+`IN_FORWARD` | 
+`IN_BACK` | 
+`IN_LEFT` | 
+`IN_RIGHT` | 
+`IN_MOVELEFT` | 
+`IN_MOVERIGHT` | 
+`IN_RUN` | 
+`IN_RELOAD` | 
+`IN_SCORE` | 
+`IN_SPEED` | 
+`IN_WALK` | 
+
+
 ### Flags `ESurfaceFlags`
 Name | Description
 -- | --
