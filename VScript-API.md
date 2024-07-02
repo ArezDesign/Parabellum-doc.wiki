@@ -91,6 +91,7 @@ Signature | Description
 `QAngle EyeAngles()` | Returns the direction the entity is looking.
 `void ApplyAbsVelocityImpulse(Vector impulse)` | Apply a Velocity Impulse as a world space impulse vector.
 `void ApplyLocalAngularVelocityImpulse(Vector impulse)` | Apply an Angular Velocity Impulse in entity local space. The direction of the input vector is the rotation axis, and the length is the magnitude of the impulse.
+`void SetThink(string name)` | Sets a function in the entity's script to rerun by itself constantly.
 `bool HasDataProp(string name)` | WIP
 `any GetDataProp(string name)` | WIP
 `void SetDataProp(string name, any value)` | WIP
