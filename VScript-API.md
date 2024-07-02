@@ -591,6 +591,7 @@ Signature | Description
 `float Norm()` | Normalises the vector, returns the vector length.
 `Vector Normalized()` | Returns a normalized copy of the vector.
 `string ToKVString()` | Returns a string without separations commas.
+`QAngle ToQAngle()` | Returns a QAngle representation.
 `Vector2D ToVector2D()` | Returns a new Vector2D out of vector's x, y coordinates.
 `array ToArray()` | Returns a new array[3].
 
@@ -673,6 +674,7 @@ Signature | Description
 `Vector Forward()` | Returns the forward Vector of the angles.
 `Vector Left()` | Returns the left Vector of the angles.
 `Vector Up()` | Returns the up Vector of the angles.
+`Vector ToVector()` | Returns a Vector representation.
 `Quaternion ToQuat()` | Returns a Quaternion representation.
 `string ToKVString()` | Returns a string without separations commas.
 `array ToArray()` | Returns a new array[3].
