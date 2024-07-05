@@ -38,11 +38,13 @@ Name | Description
 `IN_JUMP` | 
 `IN_DUCK` | 
 `IN_FORWARD` | 
+`IN_USE` | 
 `IN_BACK` | 
 `IN_LEFT` | 
 `IN_RIGHT` | 
 `IN_MOVELEFT` | 
 `IN_MOVERIGHT` | 
+`IN_ATTACK2` | 
 `IN_RUN` | 
 `IN_RELOAD` | 
 `IN_SCORE` | 
