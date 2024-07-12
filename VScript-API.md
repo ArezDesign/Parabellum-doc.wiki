@@ -17,6 +17,17 @@ SessionVars | Allows to store session-specific variables and settings, persistin
 ## Constants
 See [VScript API Constants](VScript-API-Constants).
 
+## Entry Points
+These scripts will be executed on map load:
+- `server.nut`
+- `maps/init_MAP.nut`
+- `gametypes/init_GAMETYPE.nut`
+- `gametypes/GAMETYPE/maps/init_MAP.nut`
+- `gametypes/GAMETYPE/gamemodes/init_GAMEMODE.nut`
+- `gametypes/GAMETYPE/gamemodes/GAMEMODE/maps/init_MAP.nut`
+
+`GAMETYPE` and `GAMEMODE` are respective key names from `gamemodes.txt`. `MAP` is a map name without `.bsp`.
+
 ## Classes
 
 ### CBaseEntity
