@@ -426,17 +426,18 @@ An interface for operating subscriptions to game events.
 #### Methods
 Signature | Description
 -- | --
-`int AddListener(string name, EventCallback callback)` | Subscribe to a game event, returns listener id to use when manually unsubscribing.
-`void RemoveListener(string name, int id)` | Unsubscribe a specific listener using its id.
+`void AddListener(string name, string\|table identifier, EventCallback callback)` | Subscribe to a game event using unique identifier (table will be used as a scope in callback).
+`void RemoveListener(string name, string\|table identifier)` | Unsubscribe a specific listener using its identifier.
 `void RemoveAllListeners(string name)` | Unsubscribe all listeners from event.
-
-* `bool EventCallback(EventData params)`
 
 * `table EventData`
 	* `string _event_name`
 	* `int _event_id`
+	* `string|table _event_identifier`
 	* `any param1`
 	* `any param2` ...
+
+* `bool EventCallback(EventData params)`
 
 
 ### CPlayerVoiceListener
