@@ -964,6 +964,8 @@ Signature | Description
 `void EntFire(string target, string action, string value = "", float delay = 0.0, handle activator = null)` | Generate an entity I/O event.
 `void EntFireByHandle(handle target, string action, string value, float delay, handle activator, handle caller)` | Generate an entity I/O event.
 `float FrameTime()` | Get the time spent on the server in the last frame.
+`float TickInterval()` | Returns tick interval.
+`int TickCount()` | Returns current tick.
 `int GetDeveloperLevel()` | Gets the level of the developer mode. Equivalent to `developer()`.
 `string GetMapName()` | Get the name of the map, e.g. `"de_dust2"`.
 `bool LoopSinglePlayerMaps()` | Returns the boolean value of the ConVar `loopsingleplayermaps`, i.e. whether the single player maps are run in a continuous loop.
