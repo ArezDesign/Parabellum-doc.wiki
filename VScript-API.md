@@ -10,6 +10,7 @@ Name | Description
 Name | Description
 -- | --
 [Convars](#Convars) | Provides an interface for getting and setting convars on the server.
+[Scheduler](#CScheduler) | Create scheduled tasks.
 [GameEvents](#CGameEvents) | Operate subscriptions to game events.
 [NetProps](#CNetPropManager) | (Legacy) Used to get/set entity network fields.
 SessionVars | Allows to store session-specific variables and settings, persisting throughout level changes until the process is terminated.<br><br>Supports primitive basic types (int, float, string, null, bool, table), [Vector](#Vector), [Vector2D](#Vector2D), [Vector4D](#Vector4D), [Quaternion](#Quaternion), [VMatrix](#VMatrix).
@@ -418,6 +419,22 @@ Signature | Description
 `void ExecuteCommand(string command)` | Executes the console command.
 
 
+### CScheduler
+Script instance: `Scheduler`
+
+An interface for operating subscriptions to game events.
+
+#### Methods
+Signature | Description
+-- | --
+`int Timeout( float delay, CallbackFn callback )` | Execute `callback` once after `delay` seconds. Method returns a task id.
+`int Interval( float delay, CallbackFn callback )` | Execute `callback` indefinitely every `delay` seconds. Method returns a task id.
+`int IntervalTimes( float delay, int times, CallbackFn callback )` | Execute `callback` specified amount of times every `delay` seconds. Method returns a task id.
+`void Remove( int id )` | Remove scheduled task by its id.
+
+* `void CallbackFn()` - supports weak references.
+
+
 ### CGameEvents
 Script instance: `GameEvents`
 
@@ -437,7 +454,7 @@ Signature | Description
 	* `any param1`
 	* `any param2` ...
 
-* `bool EventCallback(EventData params)`
+* `bool EventCallback(EventData params)` - supports weak references.
 
 
 ### CPlayerVoiceListener
