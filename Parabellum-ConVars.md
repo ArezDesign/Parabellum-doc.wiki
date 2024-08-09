@@ -1,16 +1,16 @@
 ### Movement
 Name | Description
 -- | --
-sv_player_stamina_drain | 
-sv_player_stamina_regen | 
-sv_player_stamina_cooldown | 
-sv_player_basespeed | 
-sv_player_walkspeed | 
-sv_player_sprintspeed | 
-sv_player_duckspeed | 
-cl_viewbob_timer | 
-cl_viewbob_scale | 
-m_yaw_sprint | 
+sv_player_stamina_drain | Time in seconds it takes for the player to completely deplete their stamina.
+sv_player_stamina_regen | Time in seconds it takes for the player to fully recover their stamina.
+sv_player_stamina_cooldown | If stamina drops below a certain percentage, the player cannot sprint until it is fully regenerated.
+sv_player_basespeed | Running movement speed of the player (units per second).
+sv_player_walkspeed | Walking movement speed of the player (units per second).
+sv_player_sprintspeed | Running movement speed of the player (units per second).
+sv_player_duckspeed | Default ducked movement speed of the player (units per second).
+cl_viewbob_timer | Speed of a camera viewbobbing.
+cl_viewbob_scale | Magnitude of a camera viewbobbing.
+m_yaw_sprint | Mouse yaw factor while sprinting.
 
 ### Panorama
 Name | Description
