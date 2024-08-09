@@ -59,4 +59,4 @@ mat_envmaptintscale |
 ### Misc.
 Name | Description
 -- | --
-sv_timers_dump | Dump active timers
+sv_timers_dump | Dump active vscript timers
