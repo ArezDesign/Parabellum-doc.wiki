@@ -55,3 +55,8 @@ mat_force_lightmapped_phong_boost |
 mat_force_lightmapped_phong_exp | 
 mat_envmaptintoverride | 
 mat_envmaptintscale | 
+
+### Misc.
+Name | Description
+-- | --
+sv_timers_dump | Dump active timers
