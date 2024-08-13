@@ -10,7 +10,7 @@ Name | Description
 Name | Description
 -- | --
 [Convars](#Convars) | Provides an interface for getting and setting convars on the server.
-[Scheduler](#CScheduler) | Create scheduled tasks.
+[Scheduler](#Scheduler) | Create scheduled tasks.
 [GameEvents](#CGameEvents) | Operate subscriptions to game events.
 [NetProps](#CNetPropManager) | (Legacy) Used to get/set entity network fields.
 SessionVars | Allows to store session-specific variables and settings, persisting throughout level changes until the process is terminated.<br><br>Supports primitive basic types (int, float, string, null, bool, table), [Vector](#Vector), [Vector2D](#Vector2D), [Vector4D](#Vector4D), [Quaternion](#Quaternion), [VMatrix](#VMatrix).
@@ -417,22 +417,6 @@ Signature | Description
 `void SetValue(string convar, number\|string\|null value)` | Sets the value of the convar to a given value. Pass null to set a value to default.
 `string\|null GetClientValue(int client_index, string convar)` | Returns the convar value for the clientIndex as a string. Only works with client convars with the FCVAR_USERINFO flag.
 `void ExecuteCommand(string command)` | Executes the console command.
-
-
-### CScheduler
-Script instance: `Scheduler`
-
-An interface for operating subscriptions to game events.
-
-#### Methods
-Signature | Description
--- | --
-`int Timeout( float delay, CallbackFn callback )` | Execute `callback` once after `delay` seconds. Method returns a task id.
-`int Interval( float delay, CallbackFn callback )` | Execute `callback` indefinitely every `delay` seconds. Method returns a task id.
-`int IntervalTimes( float delay, int times, CallbackFn callback )` | Execute `callback` specified amount of times every `delay` seconds. Method returns a task id.
-`void Remove( int id )` | Remove scheduled task by its id.
-
-* `void CallbackFn()` - supports weak references.
 
 
 ### CGameEvents
@@ -1003,6 +987,45 @@ Signature | Description
 Signature | Description
 -- | --
 `any find(any value)` | Performs a linear search for the value in the array. Returns the index of the value if it was found null otherwise.
+
+## Scheduler
+
+### Class `Scheduler`
+#### Static methods
+Signature | Description
+-- | --
+`Timer Timeout(float delay, CallbackFn callback[, string identifier = null])` | Execute `callback` once after `delay` seconds.
+`Timer Interval(float delay, CallbackFn callback[, string identifier = null])` | Execute `callback` indefinitely every `delay` seconds.
+`Timer IntervalTimes(float delay, int times, CallbackFn callback[, string identifier = null])` | Execute `callback` specified amount of times every `delay` seconds.
+`Timer FindTimer(string identifier)` | Returns a timer that matches identifier.
+
+### Class `Timer`
+#### Methods
+Signature | Description
+-- | --
+`string _tostring()` | 
+`string _typeof()` | 
+`float GetTimeLeft()` | Returns time left until next trigger.
+`void ConvertToInterval([int repetitions = -1])` | Force timer to fire indefinitely.
+`void Adjust(float delay[, CallbackFn callback[, int repetitions = -1]])` | Set each or individual properties of timer.
+`float GetDelay()` | Returns current delay.
+`void SetDelay(float delay)` | Sets new delay in seconds.
+`int GetTickDelta()` | Returns current delay in ticks.
+`void SetTickDelta(int ticks)` | Sets new delay given ticks amount.
+`void SetCallback(CallbackFn callback)` | Sets new callback.
+`string GetIdentifier()` | Returns current identifier if timer was created using one.
+`int GetRepetitions()` | Returns total number of repetitions.
+`void SetRepetitions(int repetitions)` | Sets total number of repetitions.
+`int GetRepetitionsLeft()` | Returns number of repetitions left.
+`void Trigger([bool reset = false])` | Execute timer callback. Pass `true` to reset timer (see `Reset()`).
+`void Pause()` | Pause execution of a timer.
+`void Unpause()` | Resume execution of a timer.
+`void Toggle()` | Toggle pause state.
+`void Reset([float newDelay = null])` | Reset timer to trigger in set delay.
+`void Start()` | Reset and resume timer.
+`void Stop()` | Stop timer and reset.
+
+`bool CallbackFn() [weakref]` - Return `true` for repeating timers to abort execution. Supports weak references.
 
 ## File IO
 
