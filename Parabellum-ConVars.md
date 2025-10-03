@@ -8,9 +8,24 @@ sv_player_basespeed | Running movement speed of the player (units per second).
 sv_player_walkspeed | Walking movement speed of the player (units per second).
 sv_player_sprintspeed | Running movement speed of the player (units per second).
 sv_player_duckspeed | Default ducked movement speed of the player (units per second).
-cl_viewbob_timer | Speed of a camera viewbobbing.
-cl_viewbob_scale | Magnitude of a camera viewbobbing.
-m_yaw_sprint | Mouse yaw factor while sprinting.
+cl_viewmodel_move_bob_lat | Bobbing arc lateral scale.
+cl_viewmodel_move_bob_vert | Bobbing arc vertical scale.
+cl_viewmodel_move_bob_speed | Bobbing arc speed.
+cl_viewmodel_move_wiggle_scale | Wiggle scale.
+cl_viewmodel_move_wiggle_speed | Wiggle speed.
+cl_viewmodel_move_wiggle_duration | Wiggle duration.
+cl_viewmodel_move_tilt_forward | Forward tilt scale.
+cl_viewmodel_move_tilt_side | Side tilt scale.
+cl_viewmodel_move_tilt_speed | Tilting speed.
+cl_viewmodel_move_forward_speed | Forward move spring scale.
+cl_viewmodel_move_forward_scale | Forward move spring scale.
+cl_viewmodel_move_forward_freq | Forward move spring frequency.
+cl_viewmodel_move_side_speed | Side move spring speed.
+cl_viewmodel_move_side_scale | Side move spring scale.
+cl_viewmodel_move_side_freq | Side move spring frequency.
+cl_viewmodel_move_forward_debug | Forward move intensity value (for debugging).
+cl_viewmodel_move_right_debug | Side move intensity value (for debugging).
+cl_viewmodel_bob_use_old | Use legacy (CSGO) bobbing.
 
 ### Panorama
 Name | Description
