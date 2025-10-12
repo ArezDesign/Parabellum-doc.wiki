@@ -8,6 +8,7 @@ sv_player_basespeed | Running movement speed of the player (units per second).
 sv_player_walkspeed | Walking movement speed of the player (units per second).
 sv_player_sprintspeed | Running movement speed of the player (units per second).
 sv_player_duckspeed | Default ducked movement speed of the player (units per second).
+cl_viewmodel_force_fallback_cvars | Force to use convars instead of items_game config values
 cl_viewmodel_move_bob_lat | Bobbing arc lateral scale.
 cl_viewmodel_move_bob_vert | Bobbing arc vertical scale.
 cl_viewmodel_move_bob_speed | Bobbing arc speed.
