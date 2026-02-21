@@ -15,3 +15,4 @@ viewmodel side spring amp | cl_viewmodel_move_side_scale
 viewmodel tilt speed | cl_viewmodel_move_tilt_speed
 viewmodel tilt forward | cl_viewmodel_move_tilt_forward
 viewmodel tilt side | cl_viewmodel_move_tilt_side
+mag_fed | --
