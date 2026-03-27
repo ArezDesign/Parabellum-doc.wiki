@@ -18,7 +18,7 @@ cl_viewmodel_move_wiggle_duration | Wiggle duration.
 cl_viewmodel_move_tilt_forward | Forward tilt scale.
 cl_viewmodel_move_tilt_side | Side tilt scale.
 cl_viewmodel_move_tilt_speed | Tilting speed.
-cl_viewmodel_move_forward_speed | Forward move spring scale.
+cl_viewmodel_move_forward_speed | Forward move spring speed.
 cl_viewmodel_move_forward_scale | Forward move spring scale.
 cl_viewmodel_move_forward_freq | Forward move spring frequency.
 cl_viewmodel_move_side_speed | Side move spring speed.
